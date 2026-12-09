@@ -1,4 +1,4 @@
-name: Сборка сайта
+name: Сборка и загрузка сайта
 
 on:
   push:
@@ -6,11 +6,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # обновить ветку html
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -19,6 +21,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Собрать dist/
         run: cd src && python build.py prod
+
       - name: Архив для загрузки на хостинг
         uses: actions/upload-artifact@v6
         with:
@@ -26,3 +29,37 @@ jobs:
           path: dist/
           include-hidden-files: true   # нужен .htaccess
           retention-days: 30
+
+      - name: Обновить ветку html (готовый сайт)
+        run: |
+          cd dist
+          cat > README.md <<'TXT'
+          # aromalux.uz: готовый сайт (обычный HTML)
+          Только готовые файлы: HTML, CSS, JS, картинки. Python и PHP не нужны.
+          Скачать: https://github.com/${{ github.repository }}/archive/refs/heads/html.zip
+          Загрузить содержимое в корень домена (public_html), включая .htaccess.
+          TXT
+          git init -q -b html
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Готовый сайт из ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" html
+
+      # Автозагрузка на хостинг. Работает, только когда программист добавит секреты
+      # FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (и при желании FTP_DIR, по умолчанию public_html/).
+      - name: Загрузить на хостинг по FTP
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_DIR || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            README.md
+      - name: FTP не настроен
+        if: env.HAS_FTP != 'true'
+        run: echo "Секреты FTP не заданы, на хостинг ничего не загружено. Архив во вкладке Artifacts и в ветке html."
