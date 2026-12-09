@@ -19,8 +19,8 @@ NAV = [('biznes', 'Biznes uchun'), ('#ceny', 'Narxlar'), ('#diffuzory', 'Diffuzo
        ('#voprosy', 'Savollar'), ('#kontakty', 'Kontaktlar')]
 
 _MODEL_TXT = {
-    'smart-100': ('50–100 m²', ['Kafe, butik, kabinet, uy', 'Batareyali varianti bor', 'Oq va qora korpus']),
-    'pro-200': ('200–250 m²', ['Kafe zali, salon, ofis', 'Oq va qora korpus', 'Devorga yoki stolga']),
+    'smart-100': ('50–100 m²', ['Kafe, butik, kabinet, uy', 'Elektr tarmogʻidan yoki batareyada', 'Oq va qora korpus']),
+    'pro-200': ('200–250 m²', ['Kafe zali, salon, ofis', 'Oq va qora, devorga yoki stolga', 'Telefondan ilova orqali boshqarish']),
     'pro-300': ('300–350 m²', ['Restoran, shourum, lobbi', 'Flakon 450 ml', 'Wi-Fi va Bluetooth orqali boshqaruv']),
     'smart-500': ('500–1000 m²', ['Supermarket, savdo markazi, mehmonxona', 'Bak 800 ml', 'Ventilyatsiyaga (HVAC) ulanadi']),
     'pro-hotel': ('1000 m² gacha', ['Mehmonxona lobbisi, banket zali', 'Bak 800 ml', 'Ovozsiz: 42 dB gacha, polga qoʻyiladi']),
@@ -217,7 +217,7 @@ T = {
     'Чёрный корпус': 'Qora korpus',
     'Чёрный, открытый': 'Qora, ochiq holda',
     'Чёрный: комплект и коробка': 'Qora: toʻplam va quti',
-    'Открытый: флакон и пульт, рядом коробка': 'Ochiq holda: flakon va pult, yonida quti',
+    'Открытый: панель с экраном и флакон, рядом коробка': 'Ochiq holda: ekranli panel va flakon, yonida quti',
     'Белый, открытый': 'Oq, ochiq holda',
     'Вид спереди': 'Old tomondan',
     'Вид под углом': 'Burchak ostidan',

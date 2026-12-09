@@ -60,8 +60,8 @@ DIFFUZORY = {
         table_h='Сравнение моделей',
         rows={  # model id -> (where, features)
             'smart-slim': ('небольшая комната, кабинет', 'управление с телефона и с пульта; чёрный и серебристый'),
-            'smart-100': ('кафе, бутик, кабинет, дом', 'есть версия на батарейках; белый и чёрный'),
-            'pro-200': ('зал кафе, салон, офис', 'настенный или настольный; белый и чёрный'),
+            'smart-100': ('кафе, бутик, кабинет, дом', 'от сети или на батарейках; белый и чёрный'),
+            'pro-200': ('зал кафе, салон, офис', 'управление с телефона через приложение; на стену или на стол; белый и чёрный'),
             'pro-300': ('ресторан, шоурум, лобби', 'флакон 450 мл; Wi-Fi и Bluetooth'),
             'smart-500': ('супермаркет, ТРЦ, отель', 'бак 800 мл; подключается к вентиляции (HVAC)'),
             'pro-hotel': ('лобби отеля, банкетный зал', 'бак 800 мл; тихий, до 42 дБ; напольный'),
@@ -74,7 +74,7 @@ DIFFUZORY = {
                            'несколько диффузоров или подключаем Smart 500 к вентиляции.'),
             ('По месту', 'Pro 200 вешается на стену или ставится на стол, Pro Hotel стоит на полу, Smart 500 '
                          'подключается к вентиляции.'),
-            ('По управлению', 'Smart Slim управляется с телефона и с пульта, Pro 300 по Wi-Fi и Bluetooth. '
+            ('По управлению', 'Smart Slim управляется с телефона и с пульта, Pro 200 с телефона через приложение, Pro 300 по Wi-Fi и Bluetooth. '
                               'Интенсивность и график работы настроим при установке.'),
             ('По тишине', 'Для лобби, спа и банкетных залов есть тихий Pro Hotel: до 42 дБ.'),
         ],
@@ -88,10 +88,10 @@ DIFFUZORY = {
              'Диффузор холодной диффузии распыляет масло в мелкий туман без нагрева. Масла AROMALUX сделаны для таких '
              'диффузоров, для ультразвуковых увлажнителей и палочек они не подходят.'),
             ('Можно ли управлять диффузором с телефона?',
-             'Smart Slim управляется с телефона и с пульта, Pro 300 по Wi-Fi и Bluetooth, у Pro 200 есть пульт. '
+             'Да. Smart Slim управляется с телефона и с пульта, Pro 200 с телефона через мобильное приложение, Pro 300 по Wi-Fi и Bluetooth. '
              'Интенсивность и график работы настроим при установке.'),
             ('Есть ли диффузор на батарейках?',
-             'Да, у Smart 100 есть версия на батарейках: её можно поставить там, где неудобно тянуть провод.'),
+             'Да, Smart 100 бывает в двух вариантах: от сети и на батарейках. Версию на батарейках можно поставить там, где неудобно тянуть провод.'),
             ('Как подключить аромат к вентиляции?',
              'Smart 500 подключается к системе вентиляции (HVAC) и ароматизирует до 1000 м². Сначала осматриваем объект '
              'и вентиляцию, затем подбираем диффузоры и настраиваем интенсивность на месте.'),
@@ -112,8 +112,8 @@ DIFFUZORY = {
         table_h='Modellarni solishtirish',
         rows={
             'smart-slim': ('kichik xona, kabinet', 'telefon va pult orqali boshqarish; qora va kumushrang'),
-            'smart-100': ('kafe, butik, kabinet, uy', 'batareyali varianti bor; oq va qora'),
-            'pro-200': ('kafe zali, salon, ofis', 'devorga yoki stolga; oq va qora'),
+            'smart-100': ('kafe, butik, kabinet, uy', 'elektr tarmogʻidan yoki batareyada; oq va qora'),
+            'pro-200': ('kafe zali, salon, ofis', 'telefondan ilova orqali boshqarish; devorga yoki stolga; oq va qora'),
             'pro-300': ('restoran, shourum, lobbi', 'flakon 450 ml; Wi-Fi va Bluetooth'),
             'smart-500': ('supermarket, savdo markazi, mehmonxona', 'bak 800 ml; ventilyatsiyaga (HVAC) ulanadi'),
             'pro-hotel': ('mehmonxona lobbisi, banket zali', 'bak 800 ml; ovozsiz, 42 dB gacha; polga qoʻyiladi'),
@@ -126,7 +126,7 @@ DIFFUZORY = {
                                 'diffuzor qoʻyamiz yoki Smart 500 ni ventilyatsiyaga ulaymiz.'),
             ('Joy boʻyicha', 'Pro 200 devorga osiladi yoki stolga qoʻyiladi, Pro Hotel polda turadi, Smart 500 ventilyatsiyaga '
                              'ulanadi.'),
-            ('Boshqaruv boʻyicha', 'Smart Slim telefon va pult orqali, Pro 300 Wi-Fi va Bluetooth orqali boshqariladi. '
+            ('Boshqaruv boʻyicha', 'Smart Slim telefon va pult orqali, Pro 200 telefondan ilova orqali, Pro 300 Wi-Fi va Bluetooth orqali boshqariladi. '
                                    'Intensivlik va ish jadvalini oʻrnatishda sozlaymiz.'),
             ('Shovqin boʻyicha', 'Lobbi, spa va banket zallari uchun ovozsiz Pro Hotel bor: 42 dB gacha.'),
         ],
@@ -140,10 +140,10 @@ DIFFUZORY = {
              'Sovuq diffuziya diffuzori moyni qizdirmasdan mayda tumanga purkaydi. AROMALUX moylari shunday diffuzorlar uchun '
              'yaratilgan, ultratovushli namlagichlar va tayoqchalar uchun mos emas.'),
             ('Diffuzorni telefondan boshqarish mumkinmi?',
-             'Smart Slim telefon va pult orqali, Pro 300 Wi-Fi va Bluetooth orqali boshqariladi, Pro 200 da pult bor. '
+             'Ha. Smart Slim telefon va pult orqali, Pro 200 telefondan mobil ilova orqali, Pro 300 Wi-Fi va Bluetooth orqali boshqariladi. '
              'Intensivlik va ish jadvalini oʻrnatishda sozlaymiz.'),
             ('Batareyali diffuzor bormi?',
-             'Ha, Smart 100 ning batareyali varianti bor: uni sim tortish noqulay boʻlgan joyga qoʻyish mumkin.'),
+             'Ha, Smart 100 ikki xil boʻladi: elektr tarmogʻidan va batareyada ishlaydigan. Batareyali variantini sim tortish noqulay boʻlgan joyga qoʻyish mumkin.'),
             ('Aromatni ventilyatsiyaga qanday ulash mumkin?',
              'Smart 500 ventilyatsiya tizimiga (HVAC) ulanadi va 1000 m² gacha aromatlaydi. Avval obyekt va ventilyatsiyani '
              'koʻramiz, keyin diffuzorlarni tanlaymiz va intensivlikni joyida sozlaymiz.'),
