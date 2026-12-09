@@ -1,0 +1,23 @@
+{#- Branded oil packaging with a photo gallery (owner 26.11.2026). Used on the home page (#aromaty) and the aroma catalog. -#}
+<div class="card oil-pack" data-lb-close="{{ _('Закрыть') }}" data-lb-prev="{{ _('Предыдущее фото') }}" data-lb-next="{{ _('Следующее фото') }}">
+  <div class="ph gal" data-name="{{ oil.name }}" data-lb-title="{{ _('Фото аромамасла') }}">
+    <div class="gal-track">
+      {%- for key, cap in oil.gallery %}
+      <button type="button" class="gal-slide" data-full="{{ asset('img/gal/oil-' ~ loop.index ~ '-l.webp') }}" data-cap="{{ _(cap) }}" aria-label="{{ _('Увеличить фото') }}: {{ oil.name }}, {{ _(cap) }}"><img src="{{ asset('img/gal/oil-' ~ loop.index ~ '.webp') }}" width="720" height="720" alt="{{ oil.name }}: {{ _(cap) }}" loading="lazy"></button>
+      {%- endfor %}
+    </div>
+    <button type="button" class="gal-nav gal-prev" aria-label="{{ _('Предыдущее фото') }}">&#8249;</button>
+    <button type="button" class="gal-nav gal-next" aria-label="{{ _('Следующее фото') }}">&#8250;</button>
+    <span class="gal-count" aria-hidden="true">1/{{ oil.gallery|length }}</span>
+    <div class="gal-dots" aria-hidden="true">{% for g in oil.gallery %}<i{% if loop.first %} class="on"{% endif %}></i>{% endfor %}</div>
+  </div>
+  <div class="bd">
+    <h3>{{ _('Фирменные флаконы 100 и 200 г') }}</h3>
+    <p>{{ _('Масла AROMALUX продаём в фирменной упаковке: флаконы 100 г и 200 г. Цена от %s сум за 100 г, зависит от категории аромата.')|format(oil_from) }}</p>
+    <ul class="ticks">{% for f in oil.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+    <div class="oil-cta">
+      <a class="btn btn-ghost btn-sm" href="https://t.me/{{ c.tg }}?text={{ oil.tg }}">{{ _('Узнать цену') }}</a>
+      <a class="more" href="https://t.me/{{ c.tg }}?text={{ tg_samples }}">{{ _('Хочу пробник') }} →</a>
+    </div>
+  </div>
+</div>

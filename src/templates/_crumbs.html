@@ -1,0 +1,4 @@
+{#- Visible breadcrumbs; the same list goes to BreadcrumbList JSON-LD in build.py. -#}
+<nav class="crumbs" aria-label="{{ _('Навигация по разделам') }}"><ol>
+  {%- for n, u in crumbs %}<li>{% if not loop.last %}<a href="{{ u }}">{{ n }}</a>{% else %}<span aria-current="page">{{ n }}</span>{% endif %}</li>{% endfor -%}
+</ol></nav>

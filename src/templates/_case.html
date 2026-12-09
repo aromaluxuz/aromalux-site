@@ -1,0 +1,24 @@
+<section class="case-sec{% if case_tint %} tint{% endif %}" id="ustanovka">
+  <div class="wrap case">
+    <div class="case-vid">
+      <button type="button" class="vplay" data-src="{{ asset('video/case-' ~ cs.id ~ '-' ~ lang ~ '.mp4') }}" aria-label="{{ cs.play }}: {{ cs.title }}">
+        <img src="{{ asset('img/vid/case-' ~ cs.id ~ '-' ~ lang ~ '.webp') }}" width="540" height="960" alt="{{ cs.alt }}" loading="lazy">
+        <span class="vp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="vp-lbl">{{ cs.play }}</span>
+      </button>
+      <noscript><a href="{{ asset('video/case-' ~ cs.id ~ '-' ~ lang ~ '.mp4') }}">{{ cs.play }}</a></noscript>
+    </div>
+    <div class="case-txt">
+      <div class="eyebrow">{{ cs.eyebrow }}</div>
+      <h2 class="h2">{{ cs.title }}</h2>
+      <p class="lead">{{ cs.text }}</p>
+      <ul class="case-pts">
+        {%- for p in cs.points %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+      <div class="case-cta">
+        <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ cs.tg_q }}">{{ tg_icon }}{{ cs.btn }}</a>
+      </div>
+      <p class="case-note">{{ cs.note }}</p>
+    </div>
+  </div>
+</section>

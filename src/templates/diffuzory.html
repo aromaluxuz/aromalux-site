@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    {% include '_crumbs.html' %}
+    <div class="eyebrow">{{ p.eyebrow }}</div>
+    <h1>{{ p.h1 }}</h1>
+    <p class="lead">{{ p.lead }}</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ p.tg_q }}">{{ tg_icon }}{{ _('Подобрать диффузор') }}</a>
+      <a class="btn btn-line" href="#ceny">{{ p.prices_h }}</a>
+    </div>
+  </div>
+</section>
+
+<section id="sravnenie">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ p.table_h }}</h2></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>{{ _('Модель') }}</th><th>{{ _('Площадь') }}</th><th>{{ _('Где ставят') }}</th><th>{{ _('Особенности') }}</th></tr></thead>
+        <tbody>
+          {%- for m in models %}
+          <tr><td><a href="#{{ m.id }}">{{ m.name }}</a></td><td>{{ m.area }}</td><td>{{ p.rows[m.id][0] }}</td><td>{{ p.rows[m.id][1] }}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="modeli" class="tint" data-lb-close="{{ _('Закрыть') }}" data-lb-prev="{{ _('Предыдущее фото') }}" data-lb-next="{{ _('Следующее фото') }}" data-lb-title="{{ _('Фото диффузора') }}">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2">{{ p.cards_h }}</h2>
+      <p class="lead">{{ _('Холодная диффузия: масло распыляется в мелкий туман без нагрева. Гарантия на все модели 12 месяцев.') }}</p>
+    </div>
+    {% with mlist=models, anchors=True %}{% include '_models.html' %}{% endwith %}
+  </div>
+</section>
+
+<section id="vybor">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ p.choose_h }}</h2></div>
+    <div class="grid g2 rules">
+      {%- for t, d in p.choose %}
+      <div class="rule"><h3>{{ t }}</h3><p>{{ d }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="ceny" class="tint">
+  <div class="wrap">
+    <div class="head center">
+      <div class="eyebrow">{{ p.prices_h }}</div>
+      <h2 class="h2">{{ _('Диффузоры от %s сум')|format(price_from) }}</h2>
+      <p class="lead">{{ _('Цена зависит от площади помещения. Для больших объектов с подключением к вентиляции сначала осматриваем объект, затем подбираем диффузоры.') }}</p>
+    </div>
+    {% include '_packages.html' %}
+    <div class="incl">{% for x in includes %}<span>{{ x }}</span>{% endfor %}</div>
+    <p class="oil">{{ _('Масла AROMALUX от %s сум за 100 г. На 100 м² в среднем уходит 50–100 г в месяц.')|format(oil_from) }} <a class="more" href="{{ url('aromaty') }}">{{ _('Каталог ароматов') }} →</a></p>
+    <p class="oil">{{ p.rent }} <a class="more" href="{{ url('arenda') }}">{{ _('Об аренде диффузоров') }} →</a></p>
+  </div>
+</section>
+
+{% with faq_items=p.faq, faq_title=_('Частые вопросы'), faq_cls='' %}{% include '_faq.html' %}{% endwith %}
+{% include '_seealso.html' %}
+
+<section class="night cta-band">
+  <div class="wrap">
+    <h2>{{ _('Попробуйте аромат у себя бесплатно') }}</h2>
+    <p class="lead" style="margin:16px auto 0">{{ _('Напишите, какой у вас бизнес и площадь. Дадим до 5 пробников и подберём диффузор.') }}</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ tg_samples }}">{{ tg_icon }}{{ _('Получить пробники') }}</a>
+      <a class="btn btn-line" href="tel:{{ c.phone1_href }}">{{ c.phone1 }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

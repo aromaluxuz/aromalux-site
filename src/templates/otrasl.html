@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    {% include '_crumbs.html' %}
+    <div class="eyebrow">{{ s.title }}</div>
+    <h1>{{ p.h1 }}</h1>
+    <p class="lead">{{ p.lead }}</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ s.tg }}">{{ tg_icon }}{{ _('Подобрать аромат для бизнеса') }}</a>
+      <a class="btn btn-line" href="https://t.me/{{ c.tg }}?text={{ tg_samples }}">{{ _('Получить пробники') }}</a>
+    </div>
+  </div>
+</section>
+
+<section id="zony">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ _('Зоны и ароматы') }}</h2></div>
+    <div class="tbl-wrap">
+      <table class="tbl zones">
+        <thead><tr><th>{{ _('Зона') }}</th><th>{{ _('Задача') }}</th><th>{{ _('Ароматы') }}</th><th>{{ _('Диффузор') }}</th></tr></thead>
+        <tbody>
+          {%- for z, task, arr, mdl in p.zones %}
+          <tr><th scope="row">{{ z }}</th><td>{{ task }}</td>
+            <td>{% for a in arr %}<a href="{{ url('aromaty') }}#{{ aroma_slug(a) }}">{{ a }}</a>{% if not loop.last %}, {% endif %}{% else %}{{ _('подберём по пробникам') }}{% endfor %}</td>
+            <td>{{ link_models(mdl) }}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% with on_page=True %}{% include '_industry.html' %}{% endwith %}
+
+{%- if objects %}
+<section id="obekty">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ _('Наши объекты') }}</h2></div>
+    <div class="objs">
+      {%- for img, t, d in objects %}
+      <figure class="obj" style="margin:0">
+        <div class="arch"><img src="{{ asset('img/' ~ img ~ '.webp') }}" width="600" height="800" alt="{{ t }}: {{ d }}" loading="lazy"></div>
+        <figcaption><h3>{{ t }}</h3><p>{{ d }}</p></figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if clients or review %}
+<section class="tint" id="klienty">
+  <div class="wrap">
+    {%- if clients %}
+    <div class="head"><h2 class="h2">{{ _('Наши клиенты в этой сфере') }}</h2></div>
+    <ul class="cl-list">{% for k in clients %}<li>{{ k }}</li>{% endfor %}</ul>
+    {%- endif %}
+    {%- if review %}
+    <figure class="rev rev-one">
+      <a class="rv-ph" href="https://t.me/{{ c.tg_channel }}/{{ review.post }}" rel="noopener" aria-label="{{ _('Смотреть видеоотзыв') }}"><img src="{{ asset('img/rev-' ~ review.post ~ '.webp') }}" width="480" height="600" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a>
+      <div><div class="lbl">{{ _('Отзыв клиента') }}</div><blockquote>{{ review.text }}</blockquote>
+      <figcaption>{{ review.who }}</figcaption>
+      <a class="more" href="https://t.me/{{ c.tg_channel }}/{{ review.post }}" rel="noopener">{{ _('Смотреть видео →') }}</a></div>
+    </figure>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+
+{% with faq_items=p.faq, faq_title=_('Частые вопросы'), faq_cls='' %}{% include '_faq.html' %}{% endwith %}
+
+<section class="tint" id="drugie">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ _('Другие отрасли') }}</h2></div>
+    <div class="grid g3">
+      {%- for o in other_inds %}
+      <a class="card ind" href="{{ o.page }}"><div><h3>{{ o.title }}</h3><p>{{ o.tag }}</p></div><span class="go">{{ _('Ароматы, зоны и диффузоры →') }}</span></a>
+      {%- endfor %}
+    </div>
+    <p class="oil"><a class="more" href="{{ url('biznes') }}">{{ _('Все отрасли и исследования') }} →</a> · <a class="more" href="{{ url('arenda') }}">{{ _('Аренда для бизнеса') }} →</a> · <a class="more" href="{{ url('biznes') }}#proekt">{{ proj_more }} →</a></p>
+  </div>
+</section>
+
+<section class="night cta-band">
+  <div class="wrap">
+    <h2>{{ _('Подберём аромат под ваш бизнес') }}</h2>
+    <p class="lead" style="margin:16px auto 0">{{ _('Дадим до 5 пробников бесплатно. Для больших объектов сначала осмотрим помещение.') }}</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ s.tg }}">{{ tg_icon }}{{ _('Подобрать для меня') }}</a>
+      <a class="btn btn-line" href="tel:{{ c.phone1_href }}">{{ c.phone1 }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

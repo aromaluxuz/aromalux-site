@@ -1,0 +1,14 @@
+{#- Price packages "from" (owner 23.11.2026). -#}
+    <div class="grid g3">
+      {%- for p in packages %}
+      <article class="card pk{% if loop.index == 2 %} hl{% endif %}">
+        <div class="area-b">{{ p.area }}</div>
+        <p class="for">{{ p.for_ }}</p>
+        <div class="mdl">{{ p.models }}</div>
+        <div class="price">{{ p.price }}</div>
+        <p class="pnote">{{ p.price_note }}</p>
+        {%- if loop.last %}<a class="pj-more" href="{{ url('biznes') }}#proekt">{{ proj_more }} →</a>{% endif %}
+        <a class="btn {{ 'btn-ink' if loop.index == 2 else 'btn-ghost' }} btn-sm" href="https://t.me/{{ c.tg }}?text={{ p.tg }}">{{ _('Заказать осмотр') if loop.last else _('Узнать цену') }}</a>
+      </article>
+      {%- endfor %}
+    </div>

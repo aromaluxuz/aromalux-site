@@ -1,0 +1,13 @@
+# Сборка и архивы: собираются заново из src/
+dist/
+*.zip
+backup/
+preview/
+drafts/
+__pycache__/
+*.pyc
+.DS_Store
+# Секреты и доступы в репозиторий не кладём
+.env
+*.pem
+*.key

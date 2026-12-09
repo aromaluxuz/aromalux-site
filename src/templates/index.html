@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero night">
+  <div class="wrap">
+    <div>
+      <h1><span class="eyebrow">{{ home_eyebrow }}</span>{{ _('Фирменный аромат для вашего бизнеса') }}</h1>
+      <p class="usp">{{ _('Платите один раз: диффузор ваш, без абонентской платы') }}</p>
+      <p class="lead">{{ _('Подберём аромат и аромадиффузор под площадь вашего кафе, отеля, офиса или магазина, привезём и установим. Диффузоры от %s сум.')|format(price_from) }}</p>
+      <ul class="points">
+        <li>{{ _('До 5 пробников бесплатно') }}</li>
+        <li>{{ _('Гарантия 12 месяцев') }}</li>
+        <li>{{ _('Доставка по Узбекистану') }}</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#podbor">{{ _('Подобрать аромат') }}</a>
+        <a class="btn btn-line" href="https://t.me/{{ c.tg }}?text={{ tg_hello }}">{{ tg_icon }}{{ _('Написать в Telegram') }}</a>
+      </div>
+      <p class="since">{{ _('Работаем с %s года')|format(founded) }} · <a href="tel:{{ c.phone1_href }}">{{ c.phone1 }}</a></p>
+    </div>
+    <div class="arch-wrap">
+      <div class="arch"><img src="{{ asset('img/hero-nisha.webp') }}" width="720" height="900" alt="{{ _('Диффузор AROMALUX в нише интерьера') }}" fetchpriority="high"></div>
+      <div class="arch-tag"><b>{{ _('до 1000 м²') }}</b>{{ _('один диффузор через вентиляцию') }}</div>
+    </div>
+  </div>
+</section>
+
+<section id="podbor" class="tint">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Подбор за 30 секунд') }}</div>
+      <h2 class="h2">{{ _('Какой аромат и диффузор вам подойдут') }}</h2>
+      <p class="lead">{{ _('Выберите тип бизнеса, площадь и настроение. Отправьте результат нам в Telegram, и мы подготовим пробники.') }}</p>
+    </div>
+    <div class="quiz">
+      <div class="qbox">
+        <div class="qstep">
+          <div class="qlabel">{{ _('1. Ваш бизнес') }}</div>
+          <div class="chips">
+            {%- for b in quiz_biz %}
+            <button type="button" class="chip" data-biz="{{ b.id }}" aria-pressed="{{ 'true' if b.id == 'cafe' else 'false' }}">{{ b.name }}</button>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="qstep">
+          <div class="qlabel">{{ _('2. Площадь') }} <b id="q-area-v">{{ quiz_areas[1][1] }}</b></div>
+          <div class="chips">
+            {%- for v, t in quiz_areas %}
+            <button type="button" class="chip" data-area="{{ v }}" aria-pressed="{{ 'true' if v == 100 else 'false' }}">{{ t }}</button>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="qstep">
+          <div class="qlabel">{{ _('3. Настроение') }}</div>
+          <div class="chips">
+            {%- for m in quiz_moods %}
+            <button type="button" class="chip" data-mood="{{ m.id }}" aria-pressed="false">{{ m.name }}</button>
+            {%- endfor %}
+          </div>
+          <p style="font-size:13px;color:var(--ink-2);margin-top:10px">{{ _('Точкой отмечены настроения, которые подходят вашему бизнесу.') }}</p>
+        </div>
+      </div>
+      <div class="qres" aria-live="polite">
+        <div class="k">{{ _('Ваш вариант') }}</div>
+        <div class="model">
+          <img id="q-img" src="{{ asset('img/model-pro-200.webp') }}" width="84" height="105" alt="{{ _('Диффузор AROMALUX') }} Pro 200">
+          <div><h3 id="q-model">Pro 200</h3><p id="q-model-note"></p></div>
+        </div>
+        <div class="k">{{ _('Ароматы для пробы') }}</div>
+        <div class="aromas" id="q-aromas"><span>White Tea</span><span>Harmoniya</span><span>Pleasant Amber</span></div>
+        <p class="tip" id="q-tip"></p>
+        <div class="row">
+          <a class="btn btn-gold" id="q-tg" href="https://t.me/{{ c.tg }}">{{ tg_icon }}{{ _('Получить пробники') }}</a>
+          <a class="more" id="q-more" href="{{ url('biznes') }}">{{ _('Подробнее →') }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="klienty" class="clients-sec">
+  <div class="wrap">
+    <div class="head center">
+      <div class="eyebrow">{{ _('Нам доверяют') }}</div>
+      <h2 class="h2">{{ _('Наши клиенты') }}</h2>
+      <p class="lead">{{ _('Банки, отели, рестораны и кондитерские, учебные центры, клиники и магазины по всему Узбекистану.') }}</p>
+    </div>
+    {%- macro tile(k) -%}
+      <li{% if k.bg %} class="dk" style="background:{{ k.bg }}"{% endif %}>{% if k.mark %}<div class="mk"><img src="{{ asset('img/client-' ~ k.logo ~ '.webp') }}" alt=""><span>{{ k.name }}</span></div>{% elif k.logo %}<img src="{{ asset('img/client-' ~ k.logo ~ '.webp') }}" alt="{{ k.name }}">{% else %}<div class="wm"><b>{{ k.name }}</b>{% if k.kind %}<small>{{ k.kind }}</small>{% endif %}</div>{% endif %}</li>
+    {%- endmacro %}
+    <div class="marquee">
+      <ul class="clients">{% for k in clients %}{{ tile(k) }}{% endfor %}</ul>
+      <ul class="clients" aria-hidden="true">{% for k in clients %}{{ tile(k) }}{% endfor %}</ul>
+    </div>
+    <button class="mq-pause" type="button" aria-pressed="false" data-on="{{ _('Пауза') }}" data-off="{{ _('Продолжить') }}">{{ _('Пауза') }}</button>
+  </div>
+</section>
+
+<section id="kak">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Как мы работаем') }}</div>
+      <h2 class="h2">{{ _('От пробника до аромата в зале') }}</h2>
+    </div>
+    <div class="steps">
+      {%- for t, d in steps %}
+      <div class="step"><h3>{{ t }}</h3><p>{{ d }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="ceny" class="tint">
+  <div class="wrap">
+    <div class="head center">
+      <div class="eyebrow">{{ _('Цены') }}</div>
+      <h2 class="h2">{{ _('Диффузоры от %s сум')|format(price_from) }}</h2>
+      <p class="lead">{{ _('Цена зависит от площади помещения. Для больших объектов с подключением к вентиляции сначала осматриваем объект, затем подбираем диффузоры.') }}</p>
+    </div>
+    {% include '_packages.html' %}
+    <div class="incl">{% for x in includes %}<span>{{ x }}</span>{% endfor %}</div>
+    <p class="oil">{{ _('Масла AROMALUX от %s сум за 100 г, цена зависит от категории аромата. На 100 м² в среднем уходит 50–100 г в месяц.')|format(oil_from) }}</p>
+    <p class="usp-band">{{ _('Платите один раз: диффузор ваш, без абонентской платы') }}</p>
+    <div class="b2b">
+      <div>
+        <h3>{{ _('Для компаний, банков и сетей') }}</h3>
+        <ul class="ticks"><li>{{ _('Работаем по договору') }}</li><li>{{ _('Мы плательщики НДС, счёт-фактура с НДС') }}</li><li>{{ _('Оплата перечислением') }}</li><li>{{ _('Реквизиты и КП по запросу') }}</li><li><a href="{{ url('arenda') }}">{{ _('Покупка или аренда, выбираете вы') }}</a></li></ul>
+      </div>
+      <a class="btn btn-ink" href="https://t.me/{{ c.tg }}?text={{ tg_kp }}">{{ tg_icon }}{{ _('Запросить КП') }}</a>
+    </div>
+  </div>
+</section>
+
+<section id="obekty">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Наши объекты') }}</div>
+      <h2 class="h2">{{ _('Диффузоры AROMALUX у клиентов') }}</h2>
+    </div>
+    <div class="objs">
+      {%- for img, t, d in objects %}
+      <figure class="obj" style="margin:0">
+        <div class="arch"><img src="{{ asset('img/' ~ img ~ '.webp') }}" width="600" height="800" alt="{{ t }}: {{ d }}" loading="lazy"></div>
+        <figcaption><h3>{{ t }}</h3><p>{{ d }}</p></figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% with cs=cases.dom, case_tint=True %}{% include "_case.html" %}{% endwith %}
+
+<section id="otzyvy">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Отзывы') }}</div>
+      <h2 class="h2">{{ _('Что говорят клиенты') }}</h2>
+      <p class="lead">{{ _('Коротко пересказали видеоотзывы из нашего Telegram-канала. Полные видео по ссылке.') }}</p>
+    </div>
+    <div class="revs">
+      {%- for r in reviews %}
+      <figure class="rev">
+        <a class="rv-ph" href="https://t.me/{{ c.tg_channel }}/{{ r.post }}" rel="noopener" aria-label="{{ _('Смотреть видеоотзыв') }}"><img src="{{ asset('img/rev-' ~ r.post ~ '.webp') }}" width="480" height="600" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a>
+        <blockquote>{{ r.text }}</blockquote>
+        <figcaption>{{ r.who }}</figcaption>
+        <a class="more" href="https://t.me/{{ c.tg_channel }}/{{ r.post }}" rel="noopener">{{ _('Смотреть видео →') }}</a>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="diffuzory" class="tint" data-lb-close="{{ _('Закрыть') }}" data-lb-prev="{{ _('Предыдущее фото') }}" data-lb-next="{{ _('Следующее фото') }}" data-lb-title="{{ _('Фото диффузора') }}">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Диффузоры AROMALUX') }}</div>
+      <h2 class="h2">{{ _('Аромадиффузоры под вашу площадь') }}</h2>
+      <p class="lead">{{ _('Холодная диффузия: масло распыляется в мелкий туман без нагрева. Гарантия на все модели 12 месяцев.') }}</p>
+    </div>
+    {% with mlist=models, anchors=False %}{% include '_models.html' %}{% endwith %}
+    <p class="oil"><a class="more" href="{{ url('diffuzory') }}">{{ _('Все модели, сравнение и вопросы') }} →</a></p>
+    {%- for m in models if not m.max and not m.gallery %}
+    <p class="drive">{{ _('Есть и') }} <b>{{ m.name }}</b>{{ _(', диффузор для автомобиля.') }} <a href="https://t.me/{{ c.tg }}?text={{ m.tg }}">{{ _('Спросить в Telegram →') }}</a></p>
+    {%- endfor %}
+  </div>
+</section>
+
+<section id="aromaty">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Аромамасла AROMALUX') }}</div>
+      <h2 class="h2">{{ _('6 семейств ароматов') }}</h2>
+      <p class="lead">{{ _('Что вызывает каждое семейство и где его применяют. Дадим до 5 пробников бесплатно, количество зависит от категории ароматов.') }}</p>
+    </div>
+    <div class="grid g3">
+      {%- for f in families %}
+      <article class="card fam">
+        <h3>{{ f.name }}</h3>
+        <p class="notes">{{ f.notes }}</p>
+        <dl><dt>{{ _('Эффект') }}</dt><dd>{{ f.effect }}</dd><dt>{{ _('Где') }}</dt><dd>{{ f.where }}</dd></dl>
+        <div class="ar">{% for a, n in f.aromas %}<span>{{ a }} <i>· {{ n }}</i></span>{% endfor %}</div>
+      </article>
+      {%- endfor %}
+    </div>
+    {% include '_oil.html' %}
+    <p class="oil"><a class="more" href="{{ url('aromaty') }}">{{ _('Весь каталог: 19 ароматов с нотами') }} →</a></p>
+  </div>
+</section>
+
+<section id="otrasli" class="tint">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Для бизнеса') }}</div>
+      <h2 class="h2">{{ _('Аромат под вашу отрасль') }}</h2>
+      <p class="lead">{{ _('Какие ароматы используют в мировой практике, что это даёт и какой диффузор поставить. Подробно на странице «Для бизнеса».') }}</p>
+    </div>
+    <div class="grid g3">
+      {%- for b in industries %}
+      <a class="card ind" href="{{ ind_url(b.id) }}">
+        <div><h3>{{ b.title }}</h3><p>{{ b.tag }}</p></div>
+        <span class="go">{{ _('Ароматы, зоны и диффузоры →') if ind_has_page(b.id) else _('Ароматы и исследования →') }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="night" id="issledovaniya">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Почему это работает') }}</div>
+      <h2 class="h2">{{ _('Что говорят исследования') }}</h2>
+      <p class="lead">{{ _('Обоняние напрямую связано с центрами эмоций и памяти. Поэтому аромат меняет настроение гостей и их поведение, даже когда его почти не замечают.') }}</p>
+    </div>
+    <div class="stats">
+      {%- for s in studies %}
+      <div class="stat"><b>{{ s.n }}</b><p>{{ s.text }}</p><a href="https://doi.org/{{ s.doi }}" rel="noopener">{{ s.src }}</a></div>
+      {%- endfor %}
+    </div>
+    <p class="disc">{{ _('Цифры из рецензируемых научных журналов. Результат в конкретном бизнесе зависит от формата, аромата, площади и интенсивности: это ориентир, а не гарантия.') }}</p>
+  </div>
+</section>
+
+<section id="voprosy">
+  <div class="wrap">
+    <div class="head center">
+      <div class="eyebrow">{{ _('Вопросы') }}</div>
+      <h2 class="h2">{{ _('Частые вопросы') }}</h2>
+    </div>
+    <div class="faq">
+      {%- for q, a in faq %}
+      <details{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="kontakty">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Контакты') }}</div>
+      <h2 class="h2">{{ _('Приходите понюхать ароматы') }}</h2>
+      <p class="lead">{{ _('В наших точках можно попробовать все ароматы и посмотреть диффузоры в работе.') }}</p>
+    </div>
+    <div class="pts">
+      {%- for p in points %}
+      <article class="card pt">
+        <h3>{{ p.city }}</h3>
+        <p class="addr">{{ p.addr }}</p>
+        <p class="sub">{{ p.note }}</p>
+        <p class="hrs">{{ p.hours }}</p>
+        {%- if p.id == 'samarkand' %}<p><a class="more" href="{{ url('samarkand') }}">{{ _('Подробнее о точке в Самарканде') }} →</a></p>{% endif %}
+        <div class="row">
+          <a class="btn btn-ink btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query={{ p.lat }},{{ p.lon }}" rel="noopener">{{ _('Google Карты') }}</a>
+          <a class="btn btn-ghost btn-sm" href="https://yandex.uz/maps/?pt={{ p.lon }},{{ p.lat }}&amp;z=17&amp;l=map" rel="noopener">{{ _('Яндекс Карты') }}</a>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="chan">
+      <a href="tel:{{ c.phone1_href }}"><small>{{ _('Телефон') }}</small><span>{{ c.phone1 }}</span></a>
+      <a href="tel:{{ c.phone2_href }}"><small>{{ _('Телефон') }}</small><span>{{ c.phone2 }}</span></a>
+      <a href="https://t.me/{{ c.tg }}"><small>Telegram</small><span>@{{ c.tg }}</span></a>
+      <a href="https://instagram.com/{{ c.ig }}"><small>Instagram</small><span>@{{ c.ig }}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="night cta-band">
+  <div class="wrap">
+    <h2>{{ _('Попробуйте аромат у себя бесплатно') }}</h2>
+    <p class="lead" style="margin:16px auto 0">{{ _('Напишите, какой у вас бизнес и площадь. Дадим до 5 пробников и подберём диффузор.') }}</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ tg_samples }}">{{ tg_icon }}{{ _('Получить пробники') }}</a>
+      <a class="btn btn-line" href="#podbor">{{ _('Подобрать онлайн') }}</a>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="quiz-data">{{ quiz_json }}</script>
+{% endblock %}

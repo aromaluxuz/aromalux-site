@@ -1,0 +1,26 @@
+# Сайт aromalux.uz
+
+- `src/` исходники: тексты (`content_ru.py`, `content_biznes_ru.py`), шаблоны, стили, скрипт, картинки.
+- Сборка: `cd src && python3 build.py prod` → папка `dist/`. Черновик для просмотра: `python3 build.py preview <папка>`.
+- `aromalux-site.zip` содержимое `dist/` для загрузки на Sprinthost.
+
+## Как залить на Sprinthost (для человека, который загружает)
+1. Сделать резервную копию текущего сайта (скачать файлы из папки сайта).
+2. Распаковать архив и загрузить всё содержимое в корневую папку домена aromalux.uz (обычно `aromalux.uz/public_html`), включая скрытый файл `.htaccess`.
+3. Проверить: https://aromalux.uz/ и https://aromalux.uz/biznes/ открываются, работает https.
+4. В Google Search Console и Яндекс Вебмастере отправить https://aromalux.uz/sitemap.xml.
+
+Статус 23.11.2026: черновик на согласовании у владельца, на хостинг пока не заливать.
+
+## Языки (23.11.2026)
+- Русский: / и /biznes/. Узбекский (латиница): /uz/ и /uz/biznes/. Переключатель языка в шапке, hreflang ru/uz/x-default в страницах и в sitemap.xml.
+- Тексты: src/content_ru.py, src/content_biznes_ru.py (русский), src/content_uz.py (с словарём T для строк шаблонов и сайта), src/content_biznes_uz.py.
+
+## Структура после доработки SEO (09.12.2026)
+- 26 страниц: главная (Ташкент), /biznes/ (хаб отраслей), 6 страниц отраслей /biznes/oteli|kafe|salony|ofisy|kliniki|magaziny/,
+  /diffuzory/, /aromaty/, /arenda/, /dlya-doma-i-avto/, /samarkand/ и те же страницы на узбекском под /uz/.
+- Тексты новых страниц, title и description: src/content_pages.py. Шаблоны: diffuzory.html, arenda.html, dom.html, otrasl.html
+  и общие части _crumbs, _faq, _models, _industry, _packages, _seealso.
+- Узбекский текст пишется в шаблонах обычной латиницей, а при сборке переводится в новую латиницу (src/latin.py, ЗРУ-1184):
+  Ö, Ğ, Ş, Ç. Названия брендов, ароматов и клиентов не меняются (список KEEP в latin.py). Выключатель: UZ_NEW_LATIN в build.py.
+- Сборка сама проверяет длину title (до 60) и description (до 160), один H1 на странице и собирает sitemap.xml.

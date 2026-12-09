@@ -1,0 +1,118 @@
+{%- if not fragment %}<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{%- endif %}
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#100c09">
+{%- if prod %}
+<link rel="canonical" href="{{ canonical }}">
+{%- for hl, href in alts %}
+<link rel="alternate" hreflang="{{ hl }}" href="{{ href }}">
+{%- endfor %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AROMALUX">
+<meta property="og:locale" content="{{ 'uz_UZ' if lang == 'uz' else 'ru_RU' }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site }}/assets/img/og-aromalux.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="8BNVrC1yWjnwyTMtbHaCyzed3mcOuhsOUPYfQgHj75U">
+<meta name="yandex-verification" content="21d814ca371f61c2">
+<link rel="icon" type="image/png" href="/assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+<link rel="preload" href="/assets/fonts/{{ font_preload }}" as="font" type="font/woff2" crossorigin>
+<style>{{ fonts_css }}{{ css }}</style>
+{%- else %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Tenor+Sans&display=swap">
+<style>{{ css }}</style>
+{%- endif %}
+{%- for ld in jsonld %}
+<script type="application/ld+json">{{ ld }}</script>
+{%- endfor %}
+{%- if not fragment %}
+</head>
+<body>
+{%- endif %}
+<a class="skip" href="#main">{{ _('Перейти к содержанию') }}</a>
+{%- if not prod %}
+<div class="draft">{{ _('Черновик сайта для согласования. Не опубликован на aromalux.uz.') }}</div>
+{%- endif %}
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="{{ url('home') }}" aria-label="{{ _('AROMALUX, на главную') }}"><img class="drop" src="{{ asset('img/logo-drop.png') }}" width="22" height="36" alt=""><img src="{{ asset('img/logo-wordmark.png') }}" width="153" height="26" alt="AROMALUX"></a>
+    <nav class="nav" id="nav" aria-label="{{ _('Меню') }}">
+      {%- for href, label in nav %}
+      <a href="{{ href }}"{% if href == current %} aria-current="page"{% endif %}>{{ label }}</a>
+      {%- endfor %}
+    </nav>
+    <a class="lang-sw" href="{{ switch_href }}" hreflang="{{ 'uz' if lang == 'ru' else 'ru' }}" lang="{{ 'uz' if lang == 'ru' else 'ru' }}">{{ switch_label }}</a>
+    <a class="btn btn-gold btn-sm btn-hdr" href="https://t.me/{{ c.tg }}">{{ tg_icon }}{{ _('Написать') }}</a>
+    <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="{{ _('Открыть меню') }}">☰</button>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo"><img class="drop" src="{{ asset('img/logo-drop.png') }}" width="20" height="33" alt="" loading="lazy"><img src="{{ asset('img/logo-wordmark.png') }}" width="130" height="22" alt="AROMALUX" loading="lazy"></div>
+        <p>{{ _('Ароматизация помещений для бизнеса в Ташкенте и Самарканде с %s года. Диффузоры и масла AROMALUX, подбор аромата и установка.')|format(founded) }}</p>
+      </div>
+      <div>
+        <h2>{{ _('Связь') }}</h2>
+        <ul>
+          <li><a href="tel:{{ c.phone1_href }}">{{ c.phone1 }}</a></li>
+          <li><a href="tel:{{ c.phone2_href }}">{{ c.phone2 }}</a></li>
+          <li><a href="https://t.me/{{ c.tg }}">Telegram @{{ c.tg }}</a></li>
+          <li><a href="https://instagram.com/{{ c.ig }}">Instagram @{{ c.ig }}</a></li>
+          <li><a href="mailto:{{ c.email }}">{{ c.email }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{{ _('Точки') }}</h2>
+        <ul>
+          {%- for p in points %}
+          <li>{{ p.city }}: {{ p.addr }}, {{ p.note }}</li>
+          {%- endfor %}
+          <li><a href="{{ url('samarkand') }}">{{ _('AROMALUX в Самарканде') }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{{ _('Разделы') }}</h2>
+        <ul>
+          <li><a href="{{ url('diffuzory') }}">{{ _('Диффузоры') }}</a></li>
+          <li><a href="{{ url('aromaty') }}">{{ _('Каталог ароматов') }}</a></li>
+          <li><a href="{{ url('arenda') }}">{{ _('Аренда диффузоров') }}</a></li>
+          <li><a href="{{ url('dom') }}">{{ _('Для дома и авто') }}</a></li>
+          <li><a href="{{ url('biznes') }}">{{ _('Аромамаркетинг для бизнеса') }}</a></li>
+          {%- for o in ind_pages %}
+          <li><a href="{{ o.page }}">{{ o.title }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>{{ _('© %s ООО «MULTI SPRAY PRODUCTION», ИНН 306217870')|format(year) }}</span>
+      <span>{{ _('Товарный знак AROMALUX, свидетельство MGU 56875') }}</span>
+    </div>
+  </div>
+</footer>
+<a class="btn btn-gold fab" href="https://t.me/{{ c.tg }}" aria-label="{{ _('Написать в Telegram') }}">{{ tg_icon }}Telegram</a>
+{%- if prod %}
+<script src="/assets/site.js?v={{ ver }}" defer></script>
+{%- else %}
+<script>{{ js }}</script>
+{%- endif %}
+{%- if not fragment %}
+</body>
+</html>
+{%- endif %}

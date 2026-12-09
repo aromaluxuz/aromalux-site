@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    {% include '_crumbs.html' %}
+    <div class="eyebrow">{{ p.eyebrow }}</div>
+    <h1>{{ p.h1 }}</h1>
+    <p class="lead">{{ p.lead }}</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ p.tg_q }}">{{ tg_icon }}{{ _('Подобрать для дома') }}</a>
+      <a class="btn btn-line" href="#avto">{{ p.car_h }}</a>
+    </div>
+  </div>
+</section>
+
+<section id="dom" data-lb-close="{{ _('Закрыть') }}" data-lb-prev="{{ _('Предыдущее фото') }}" data-lb-next="{{ _('Следующее фото') }}" data-lb-title="{{ _('Фото диффузора') }}">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ p.home_h }}</h2></div>
+    {% with mlist=home_models, anchors=False %}{% include '_models.html' %}{% endwith %}
+  </div>
+</section>
+
+<section class="tint" id="gde">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ p.where_h }}</h2></div>
+    <div class="grid g4 rules">
+      {%- for t, d in p.where %}
+      <div class="rule"><h3>{{ t }}</h3><p>{{ d }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% with cs=cases.dom, case_tint=False %}{% include "_case.html" %}{% endwith %}
+
+<section class="tint" id="aromaty-doma">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ p.aromas_h }}</h2></div>
+    <div class="grid g3 cat">
+      {%- for a in home_aromas %}
+      <article class="card aro">
+        <h3><a href="{{ url('aromaty') }}#{{ a.slug }}">{{ a.name }}</a></h3>
+        <p>{{ a.text }}</p>
+        <dl><dt>{{ _('Ноты') }}</dt><dd>{{ a.notes }}</dd></dl>
+      </article>
+      {%- endfor %}
+    </div>
+    {% include '_oil.html' %}
+    <p class="oil"><a class="more" href="{{ url('aromaty') }}">{{ _('Весь каталог: 19 ароматов с нотами') }} →</a></p>
+  </div>
+</section>
+
+<section id="avto" data-lb-close="{{ _('Закрыть') }}" data-lb-prev="{{ _('Предыдущее фото') }}" data-lb-next="{{ _('Следующее фото') }}" data-lb-title="{{ _('Фото диффузора') }}">
+  <div class="wrap">
+    <div class="grid g2 car">
+      <div>
+        <h2 class="h2">{{ p.car_h }}</h2>
+        <p class="lead">{{ p.car }}</p>
+        <div class="ours" style="margin-top:18px">{% for a in car_aromas %}<a href="{{ url('aromaty') }}#{{ a.slug }}">{{ a.name }}<i>{{ a.notes }}</i></a>{% endfor %}</div>
+        <p style="margin-top:22px"><a class="btn btn-ink" href="https://t.me/{{ c.tg }}?text={{ p.tg_car_q }}">{{ tg_icon }}{{ _('Узнать цену Pro Drive') }}</a></p>
+        <h2 class="h2" style="margin-top:44px">{{ p.gift_h }}</h2>
+        <p class="lead">{{ p.gift }}</p>
+        <p style="margin-top:18px"><a class="btn btn-ghost" href="https://t.me/{{ c.tg }}?text={{ p.tg_gift_q }}">{{ _('Заказать подарочный набор') }}</a></p>
+      </div>
+      <div>{% with mlist=car_models, anchors=False %}{% include '_models.html' %}{% endwith %}</div>
+    </div>
+  </div>
+</section>
+
+{% with faq_items=p.faq, faq_title=_('Частые вопросы') %}{% include '_faq.html' %}{% endwith %}
+{% include '_seealso.html' %}
+{% endblock %}

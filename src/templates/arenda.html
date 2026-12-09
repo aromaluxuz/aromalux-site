@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    {% include '_crumbs.html' %}
+    <div class="eyebrow">{{ p.eyebrow }}</div>
+    <h1>{{ p.h1 }}</h1>
+    <p class="lead">{{ p.lead }}</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ p.tg_q }}">{{ tg_icon }}{{ p.cta }}</a>
+      <a class="btn btn-line" href="tel:{{ c.phone1_href }}">{{ c.phone1 }}</a>
+    </div>
+  </div>
+</section>
+
+<section id="sravnenie">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ p.compare_h }}</h2></div>
+    <div class="tbl-wrap">
+      <table class="tbl cmp">
+        <thead><tr>{% for h in p.cols %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for a, b_, r in p.compare %}<tr><th scope="row">{{ a }}</th><td data-label="{{ p.cols[1] }}">{{ b_ }}</td><td data-label="{{ p.cols[2] }}">{{ r }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <p class="oil">{{ p.compare_note }} <a class="more" href="{{ url('diffuzory') }}">{{ _('Посмотреть диффузоры') }} →</a></p>
+  </div>
+</section>
+
+<section class="tint" id="raschet">
+  <div class="wrap">
+    <div class="grid g2">
+      <div>
+        <h2 class="h2">{{ p.calc_h }}</h2>
+        <ul class="ticks">{% for x in p.calc %}<li>{{ x }}</li>{% endfor %}</ul>
+        <p class="note-p">{{ p.test }}</p>
+      </div>
+      <div>
+        <h2 class="h2">{{ p.steps_h }}</h2>
+        <ol class="steps pj-steps">{% for t in p.steps %}<li class="step"><h3>{{ t }}</h3></li>{% endfor %}</ol>
+        <p style="margin-top:22px"><a class="btn btn-ink" href="https://t.me/{{ c.tg }}?text={{ p.tg_q }}">{{ tg_icon }}{{ p.cta }}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% with faq_items=p.faq, faq_title=_('Частые вопросы'), faq_cls='' %}{% include '_faq.html' %}{% endwith %}
+{% include '_seealso.html' %}
+{% endblock %}

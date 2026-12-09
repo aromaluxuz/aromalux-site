@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    {% include '_crumbs.html' %}
+    <div class="eyebrow">{{ _('Для бизнеса') }}</div>
+    <h1>{{ _('Аромамаркетинг для бизнеса: что работает в мировой практике') }}</h1>
+    <p class="lead">{{ b.LEAD }}</p>
+    <nav class="jump" aria-label="{{ _('Разделы страницы') }}">
+      {%- for s in b.INDUSTRIES %}<a href="#{{ s.id }}">{{ s.title }}</a>{% endfor %}<a href="#drugie">{{ _('Другие ниши') }}</a><a href="#proekt">{{ b.PROJECT.title }}</a>
+    </nav>
+  </div>
+</section>
+
+<section class="tint" id="pravila">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Основы') }}</div>
+      <h2 class="h2">{{ _('6 правил профессионалов') }}</h2>
+    </div>
+    <div class="grid g3 rules">
+      {%- for t, d in b.RULES %}
+      <div class="rule"><h3>{{ t }}</h3><p>{{ d }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% with cs=cases.barbershop, case_tint=False %}{% include "_case.html" %}{% endwith %}
+
+{%- for s in b.INDUSTRIES %}
+{% with on_page=False %}{% include '_industry.html' %}{% endwith %}
+{%- endfor %}
+
+<section class="sect" id="drugie">
+  <div class="wrap">
+    <div class="head"><h2>{{ _('Другие ниши') }}</h2></div>
+    <table class="tbl">
+      <thead><tr><th>{{ _('Ниша') }}</th><th>{{ _('Что используют') }}</th><th>AROMALUX</th></tr></thead>
+      <tbody>{% for a, n, o in b.MORE %}<tr><td>{{ a }}</td><td>{{ n }}</td><td>{{ o }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tint" id="oshibki">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Чего избегать') }}</div>
+      <h2 class="h2">{{ _('Частые ошибки') }}</h2>
+    </div>
+    <div class="grid g3">
+      {%- for t, d in b.MISTAKES %}
+      <div class="card"><h3 style="font-size:22px">{{ t }}</h3><p style="font-size:14.5px;color:var(--ink-2);margin-top:8px">{{ d }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- set pj = b.PROJECT %}
+<section id="proekt" class="proj">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ pj.eyebrow }}</div>
+      <h2 class="h2">{{ pj.title }}</h2>
+      <p class="lead">{{ pj.lead }}</p>
+    </div>
+    <h3 class="lbl">{{ pj.items_label }}</h3>
+    <div class="grid g3 pj-grid">
+      {%- for t, d in pj['items'] %}
+      <div class="card pj-item"><h3>{{ t }}</h3><p>{{ d }}</p></div>
+      {%- endfor %}
+      <div class="card pj-cta">
+        <p>{{ pj.note }}</p>
+        <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ pj.tg_q }}">{{ tg_icon }}{{ pj.cta }}</a>
+      </div>
+    </div>
+    <h3 class="lbl pj-steps-lbl">{{ pj.steps_label }}</h3>
+    <ol class="steps pj-steps">
+      {%- for t in pj.steps %}
+      <li class="step"><h4>{{ t }}</h4></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="night cta-band">
+  <div class="wrap">
+    <h2>{{ _('Подберём аромат под ваш бизнес') }}</h2>
+    <p class="lead" style="margin:16px auto 0">{{ _('Дадим до 5 пробников бесплатно. Для больших объектов сначала осмотрим помещение.') }}</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ tg_samples }}">{{ tg_icon }}{{ _('Получить пробники') }}</a>
+      <a class="btn btn-line" href="{{ url('home') }}#podbor">{{ _('Подобрать онлайн') }}</a>
+    </div>
+  </div>
+</section>
+
+<section id="istochniki">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">{{ _('Источники') }}</div>
+      <h2 class="h2">{{ _('Исследования') }}</h2>
+      <p class="lead">{{ _('Все цифры на этой странице взяты из рецензируемых научных журналов. Результат в конкретном бизнесе зависит от формата, аромата, площади и интенсивности: это ориентир, а не гарантия.') }}</p>
+    </div>
+    <ol class="srcs">
+      {%- for t, doi in b.SOURCES %}
+      <li>{{ t }} <a href="https://doi.org/{{ doi }}" rel="noopener">doi.org/{{ doi }}</a></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}

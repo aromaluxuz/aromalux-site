@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    {% include '_crumbs.html' %}
+    <div class="eyebrow">{{ _('Аромамасла AROMALUX') }}</div>
+    <h1>{{ h1 }}</h1>
+    <p class="lead">{{ _('Масла для автоматических диффузоров, без воды и спирта. От %s сум за 100 г, на 100 м² уходит примерно 50–100 г в месяц. Дадим до 5 пробников бесплатно.')|format(oil_from) }}</p>
+    <nav class="jump" aria-label="{{ _('Семейства ароматов') }}">
+      {%- for g in groups %}<a href="#{{ g.id }}">{{ g.name }}</a>{% endfor %}
+    </nav>
+  </div>
+</section>
+<section class="tint oil-sec">
+  <div class="wrap">
+    {% include '_oil.html' %}
+  </div>
+</section>
+{%- for g in groups %}
+<section id="{{ g.id }}" class="{{ loop.cycle('', 'tint') }}">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ g.name }}</h2></div>
+    <div class="grid g3 cat">
+      {%- for a in g['items'] %}
+      <article class="card aro" id="{{ a.slug }}">
+        <h3>{{ a.name }}</h3>
+        <p>{{ a.text }}</p>
+        <dl><dt>{{ _('Ноты') }}</dt><dd>{{ a.notes }}</dd><dt>{{ _('Где') }}</dt><dd>{{ a.where }}</dd></dl>
+        <a class="more" href="https://t.me/{{ c.tg }}?text={{ a.tg }}">{{ _('Хочу пробник') }} →</a>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endfor %}
+<section id="otrasli" class="tint">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2">{{ _('Ароматы по отраслям') }}</h2>
+      <p class="lead">{{ _('Какие ароматы и диффузоры ставить в отеле, кафе, салоне, офисе, клинике или магазине.') }}</p>
+    </div>
+    <div class="grid g3">
+      {%- for o in ind_pages %}
+      <a class="card ind" href="{{ o.page }}"><div><h3>{{ o.title }}</h3><p>{{ o.tag }}</p></div><span class="go">{{ _('Ароматы, зоны и диффузоры →') }}</span></a>
+      {%- endfor %}
+    </div>
+    <p class="oil"><a class="more" href="{{ url('diffuzory') }}">{{ _('Диффузоры') }} →</a> · <a class="more" href="{{ url('dom') }}">{{ _('Для дома и авто') }} →</a></p>
+  </div>
+</section>
+<section class="night cta-band">
+  <div class="wrap">
+    <h2 class="h2">{{ _('Не знаете, какой выбрать?') }}</h2>
+    <p class="lead">{{ _('Расскажите о помещении, подберём 3–5 ароматов и дадим пробники бесплатно.') }}</p>
+    <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ tg_samples }}">{{ tg_icon }}{{ _('Получить пробники') }}</a>
+  </div>
+</section>
+{% endblock %}

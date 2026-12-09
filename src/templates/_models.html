@@ -1,0 +1,28 @@
+{#- Model cards with photo galleries. Needs mlist (models) and anchors (add id=model id). The parent section carries the data-lb-* labels. -#}
+    <div class="grid g3">
+      {%- for m in mlist %}
+      <article class="card model-card"{% if anchors %} id="{{ m.id }}"{% endif %}>
+        {%- if m.gallery %}
+        <div class="ph gal" data-name="{{ m.name }}">
+          <div class="gal-track">
+            {%- for key, cap in m.gallery %}
+            <button type="button" class="gal-slide" data-full="{{ asset('img/gal/' ~ m.id ~ '-' ~ loop.index ~ '-l.webp') }}" data-cap="{{ _(cap) }}" aria-label="{{ _('Увеличить фото') }}: {{ m.name }}, {{ _(cap) }}"><img src="{{ asset('img/gal/' ~ m.id ~ '-' ~ loop.index ~ '.webp') }}" width="720" height="720" alt="{{ _('Диффузор AROMALUX') }} {{ m.name }}: {{ _(cap) }}" loading="lazy"></button>
+            {%- endfor %}
+          </div>
+          <button type="button" class="gal-nav gal-prev" aria-label="{{ _('Предыдущее фото') }}">&#8249;</button>
+          <button type="button" class="gal-nav gal-next" aria-label="{{ _('Следующее фото') }}">&#8250;</button>
+          <span class="gal-count" aria-hidden="true">1/{{ m.gallery|length }}</span>
+          <div class="gal-dots" aria-hidden="true">{% for g in m.gallery %}<i{% if loop.first %} class="on"{% endif %}></i>{% endfor %}</div>
+        </div>
+        {%- else %}
+        <div class="ph"><img src="{{ asset('img/model-' ~ m.id ~ '.webp') }}" width="400" height="500" alt="{{ _('Диффузор AROMALUX') }} {{ m.name }}" loading="lazy"></div>
+        {%- endif %}
+        <div class="bd">
+          <h3>{{ m.name }}</h3>
+          <div class="area">{{ m.area }}</div>
+          <ul class="ticks">{% for f in m.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+          <a class="btn btn-ghost btn-sm mc-cta" href="https://t.me/{{ c.tg }}?text={{ m.tg }}">{{ _('Узнать цену') }}</a>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>

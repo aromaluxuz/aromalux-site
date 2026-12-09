@@ -1,0 +1,42 @@
+{#- One industry block (world practice, effects, research, AROMALUX aromas, zoning tip). on_page: shown on the industry page itself. -#}
+<section class="sect"{% if not on_page %} id="{{ s.id }}"{% endif %}>
+  <div class="wrap">
+    <div class="top">
+      <div>{% if on_page %}<h2>{{ _('Мировая практика и исследования') }}</h2>{% else %}<h2>{{ s.title }}</h2>{% endif %}<p class="tag">{{ s.tag }}</p></div>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="lbl">{{ _('В мировой практике') }}</div>
+        <div class="notes">{% for n in s.practice %}<span>{{ n }}</span>{% endfor %}</div>
+        {%- if s.world %}<p class="world">{{ s.world }}</p>{% endif %}
+        <div class="lbl" style="margin-top:24px">{{ _('Ароматы AROMALUX') }}</div>
+        <div class="ours">{% for a, n in s.ours %}<a href="{{ url('aromaty') }}#{{ aroma_slug(a) }}">{{ a }}<i>{{ n }}</i></a>{% endfor %}</div>
+      </div>
+      <div>
+        <div class="lbl">{{ _('Что даёт') }}</div>
+        <ul class="eff">{% for e in s.effects %}<li>{{ e }}</li>{% endfor %}</ul>
+      </div>
+      <div class="res">
+        <b>{{ s.res_n }}</b><div class="rl">{{ s.res_l }}</div>
+        <p>{{ s.res }}</p>
+        <a href="https://doi.org/{{ s.doi }}" rel="noopener">{{ s.src }}</a>
+      </div>
+    </div>
+    <div class="tipbox">
+      <div><p><b>{{ _('Совет по зонам.') }}</b> {{ s.tip }}</p><p class="mdl">{{ _('Диффузоры:') }} {% for mn in s.models.split(', ') %}{% set mid = model_id(mn) %}{% if mid %}<a href="{{ url('diffuzory') }}#{{ mid }}">{{ mn }}</a>{% else %}{{ mn }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p></div>
+      <a class="btn btn-ink btn-sm" href="https://t.me/{{ c.tg }}?text={{ s.tg }}">{{ tg_icon }}{{ _('Подобрать для меня') }}</a>
+    </div>
+    {%- if s.page and not on_page %}
+    <p class="ind-more"><a class="more" href="{{ s.page }}">{{ _('Подробнее: %s, зоны и вопросы')|format(s.title|lower if lang == 'ru' else s.title) }} →</a></p>
+    {%- endif %}
+    {%- if s.id == 'butiki' %}
+    <div style="margin-top:34px;overflow-x:auto">
+      <div class="lbl">{{ _('Аромат по сегменту') }}</div>
+      <table class="tbl">
+        <thead><tr><th>{{ _('Сегмент') }}</th><th>{{ _('В мировой практике') }}</th><th>AROMALUX</th></tr></thead>
+        <tbody>{% for a, n, o in b.BOUTIQUE_ROWS %}<tr><td>{{ a }}</td><td>{{ n }}</td><td>{{ o }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    {%- endif %}
+  </div>
+</section>

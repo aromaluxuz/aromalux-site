@@ -1,0 +1,11 @@
+{#- Related pages: see_also [(title, url, text)]. -#}
+<section id="smotrite">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ see_title|default(_('Смотрите также')) }}</h2></div>
+    <div class="grid g3">
+      {%- for t, u, d in see_also %}
+      <a class="card ind" href="{{ u }}"><div><h3>{{ t }}</h3><p>{{ d }}</p></div><span class="go">{{ _('Подробнее') }} →</span></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

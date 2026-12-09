@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    {% include '_crumbs.html' %}
+    <div class="eyebrow">AROMALUX · {{ s.facts[0][1] }}</div>
+    <h1>{{ s.h1 }}</h1>
+    <p class="lead">{{ s.lead }}</p>
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ s.tg_q }}">{{ tg_icon }}{{ s.cta }}</a>
+      <a class="btn btn-line" href="tel:{{ p.phone }}">{{ s.call }}: {{ p.phone_txt }}</a>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="grid g2 sam">
+      <article class="card pt">
+        <dl class="facts">{% for k, v in s.facts %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
+        <div class="row">
+          <a class="btn btn-ink btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query={{ p.lat }},{{ p.lon }}" rel="noopener">{{ s.map_g }}</a>
+          <a class="btn btn-ghost btn-sm" href="https://yandex.uz/maps/?pt={{ p.lon }},{{ p.lat }}&amp;z=17&amp;l=map" rel="noopener">{{ s.map_y }}</a>
+        </div>
+      </article>
+      <div>
+        <h2 class="h2" style="font-size:clamp(26px,3vw,34px)">{{ s.what_h }}</h2>
+        <ul class="eff">{% for t, d in s.what %}<li><b>{{ t }}.</b> {{ d }}</li>{% endfor %}</ul>
+        <p class="oil" style="text-align:left"><a class="more" href="{{ url('diffuzory') }}">{{ _('Посмотреть диффузоры') }} →</a> · <a class="more" href="{{ url('aromaty') }}">{{ _('Каталог ароматов') }} →</a> · <a class="more" href="{{ url('arenda') }}">{{ _('Аренда для бизнеса') }} →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="tint" id="voprosy">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ s.faq_h }}</h2></div>
+    <div class="faq">
+      {%- for q_, a_ in s.faq %}
+      <details><summary>{{ q_ }}</summary><p>{{ a_ }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
