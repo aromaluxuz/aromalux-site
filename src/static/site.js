@@ -220,3 +220,76 @@
     });
   });
 })();
+
+// Ad and analytics events (09.12.2026). Works only on the published site, where the tags from build.py TRACKING are on the page.
+// Contact = a click on Telegram, phone, Instagram or email; Lead = the quiz result sent to Telegram; QuizStart = first quiz choice;
+// ViewContent = any page except the home pages. Meta gets an eventID, so the same event sent later by Conversions API is counted once.
+(function () {
+  var C = window.ALX_T;
+  if (!C) return;
+  var path = location.pathname, home = path === '/' || path === '/uz/';
+  var desktop = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function eid() { return Date.now().toString(36) + '.' + Math.random().toString(36).slice(2, 10); }
+  function send(name, p) {
+    p = p || {};
+    var id = eid();
+    try {
+      if (C.pixel && window.fbq) {
+        var std = { Contact: 1, Lead: 1, ViewContent: 1 };
+        window.fbq(std[name] ? 'track' : 'trackCustom', name,
+          { content_name: p.method || path, content_category: p.place || '', page: path }, { eventID: id });
+      }
+      if (C.ga && window.gtag) {
+        var ga = { Contact: 'generate_lead', Lead: 'generate_lead', QuizStart: 'quiz_start' }[name];  // page views GA counts itself
+        if (ga) window.gtag('event', ga, { method: p.method || '', place: p.place || '', page_path: path, transport_type: 'beacon' });
+        if ((name === 'Contact' || name === 'Lead') && C.gadsContact) window.gtag('event', 'conversion', { send_to: C.gadsContact, transport_type: 'beacon' });
+      }
+      if (C.ym && window.ym && name !== 'ViewContent') window.ym(C.ym, 'reachGoal', name === 'Contact' ? 'contact_' + p.method : name.toLowerCase(), p);
+    } catch (e) { /* tracking must never break the site */ }
+  }
+
+  if (!home) send('ViewContent', { place: 'page' });
+
+  function kind(a) {
+    var h = a.getAttribute('href') || '';
+    if (/^tel:/.test(h)) return 'phone';
+    if (/^mailto:/.test(h)) return 'email';
+    if (/^https:\/\/(www\.)?instagram\.com\//.test(h)) return 'instagram';
+    var m = h.match(/^https:\/\/t\.me\/([\w]+)\/?(\?|$)/);
+    if (m && m[1] === C.tg) return 'telegram';  // video review posts of the channel are not contacts
+    return '';
+  }
+  function place(a) {
+    if (a.id === 'q-tg') return 'quiz';
+    if (a.classList.contains('fab')) return 'float';
+    if (a.closest('.hdr')) return 'header';
+    if (a.closest('.ftr')) return 'footer';
+    if (a.closest('#kontakty')) return 'contacts';
+    var s = a.closest('section[id]');
+    return s ? s.id : 'page';
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var k = kind(a);
+    if (!k) return;
+    var pl = place(a);
+    send(pl === 'quiz' ? 'Lead' : 'Contact', { method: k, place: pl });
+    // On a computer Telegram and Instagram open in the same tab: give the tags a moment before the page is left.
+    // Not on phones: there the app opens over the page, and a delayed jump could open the web page instead of the app.
+    var same = !a.target || a.target === '_self';
+    if (same && desktop && /^https:/.test(a.href) && !e.defaultPrevented && e.button === 0 && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) {
+      e.preventDefault();
+      setTimeout(function () { location.href = a.href; }, 250);
+    }
+  });
+
+  var started = false;
+  document.addEventListener('click', function (e) {
+    if (started || !e.target.closest || !e.target.closest('[data-biz],[data-area],[data-mood]')) return;
+    started = true;
+    send('QuizStart', { place: 'quiz' });
+  });
+})();
