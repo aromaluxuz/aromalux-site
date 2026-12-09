@@ -32,6 +32,29 @@ import latin  # noqa: E402
 
 # Uzbek pages in the new Latin (Ö Ğ Ş Ç, law ZRU-1184), project rule since 12.2026. False = current Latin (oʻ gʻ sh ch).
 UZ_NEW_LATIN = True
+
+# Ad and analytics tags, only on the published site (prod). Empty value = the tag is not added.
+# These IDs are not secrets: anyone can see them in the page code. Never put an access token here.
+TRACKING = dict(
+    meta_pixel='2209093026578871',  # Meta pixel «AROMALUXUZ» in the ad account «Mijozlar 2» (745933431677359)
+    ga4='',             # Google Analytics 4 measurement ID, like G-ABC123XYZ
+    gads='',            # Google Ads tag ID, like AW-123456789
+    gads_contact='',    # Google Ads conversion for a click on Telegram/phone, like AW-123456789/AbCdEfGh
+    ym='',              # Yandex Metrica counter number, like 98765432 (Webvisor: visit recordings and scroll map)
+)
+
+
+def tracking_config():
+    t = dict(TRACKING)
+    if t['ym'] and not str(t['ym']).isdigit():
+        raise SystemExit('TRACKING ym must be the counter number: %r' % t['ym'])
+    for k, pat in (('meta_pixel', r'\d{6,20}'), ('ga4', r'G-[A-Z0-9]{4,16}'), ('gads', r'AW-\d{6,14}'),
+                   ('gads_contact', r'AW-\d{6,14}/[\w-]{4,40}')):
+        if t[k] and not re.fullmatch(pat, t[k]):
+            raise SystemExit('TRACKING %s looks wrong: %r' % (k, t[k]))
+    js = {'pixel': bool(t['meta_pixel']), 'ga': bool(t['ga4'] or t['gads']), 'gadsContact': t['gads_contact'],
+          'ym': int(t['ym']) if t['ym'] else 0, 'tg': C.CONTACT['tg']}
+    return t, Markup(json.dumps(js).replace('</', '<\\/'))
 CU.T.update(P.T_EXTRA)
 
 TG_ICON = ('<svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8'
@@ -147,7 +170,9 @@ def render_lang(env, lang, prod, css, js, fonts_css=''):
 
     other = 'uz' if lang == 'ru' else 'ru'
     switch_label = 'Oʻzbekcha' if lang == 'ru' else 'Русский'
+    tracking, tracking_js = tracking_config()
     common = dict(
+        tracking=tracking, tracking_js=tracking_js,
         prod=prod, lang=lang, _=_, c=C.CONTACT, points=K.POINTS, url=url, asset=asset, tg_icon=Markup(TG_ICON),
         css=Markup(css), js=Markup(js), fonts_css=Markup(fonts_css), site=C.SITE, founded=C.FOUNDED, year=datetime.date.today().year,
         ver=datetime.date.today().strftime('%Y%m%d'), font_preload='bx6ANxqUneKx06UkIXISn3F4Cl2I.woff2',

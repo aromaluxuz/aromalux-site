@@ -1,0 +1,29 @@
+{#- Ad and analytics tags (09.12.2026). Only on the published site (prod). A tag with an empty ID in build.py TRACKING is not added.
+    Events (contact clicks, quiz, product pages) are sent from site.js through window.ALX_T. -#}
+{%- set t = tracking %}
+<script>window.ALX_T={{ tracking_js }};</script>
+{%- if t.meta_pixel %}
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','{{ t.meta_pixel }}');fbq('track','PageView');
+</script>
+{%- endif %}
+{%- if t.ga4 or t.gads %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ t.ga4 or t.gads }}"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+{%- if t.ga4 %}gtag('config','{{ t.ga4 }}');{% endif %}
+{%- if t.gads %}gtag('config','{{ t.gads }}');{% endif %}
+</script>
+{%- endif %}
+{%- if t.ym %}
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+ym({{ t.ym }},'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+</script>
+{%- endif %}
