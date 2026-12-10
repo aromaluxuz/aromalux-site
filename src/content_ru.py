@@ -13,8 +13,8 @@ SITE = 'https://aromalux.uz'
 #   CLARITY_ID:    Microsoft Clarity -> Settings -> Overview -> Project ID
 TRACKING = dict(
     META_PIXEL_ID='602090854826031',
-    GA4_ID='',
-    CLARITY_ID='',
+    GA4_ID='G-H7LPSC0TQD',
+    CLARITY_ID='zr01d34mfs',
 )
 
 CONTACT = dict(
