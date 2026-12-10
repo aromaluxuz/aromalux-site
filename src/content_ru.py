@@ -6,6 +6,17 @@
 LANG = 'ru'
 SITE = 'https://aromalux.uz'
 
+# Analytics and ad tracking. Each code goes on the published site only when its ID is filled in;
+# an empty ID means that tag is left out entirely.
+#   META_PIXEL_ID: Meta Events Manager -> Data sources -> the pixel's ID (digits only)
+#   GA4_ID:        Google Analytics 4 -> Admin -> Data streams -> Measurement ID (G-XXXXXXXXXX)
+#   CLARITY_ID:    Microsoft Clarity -> Settings -> Overview -> Project ID
+TRACKING = dict(
+    META_PIXEL_ID='',
+    GA4_ID='',
+    CLARITY_ID='',
+)
+
 CONTACT = dict(
     phone1='+998 95 774 60 06', phone1_href='+998957746006',
     phone2='+998 94 661 02 02', phone2_href='+998946610202',

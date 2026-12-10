@@ -1,4 +1,24 @@
 // AROMALUX site: mobile menu, floating Telegram button and the aroma quiz. No external libraries.
+// Ad tracking: a click on a Telegram, Instagram or phone link counts as a contact.
+// Sends Meta "Contact", GA4 "contact_click" and a Clarity tag, each only if that tag is on the page.
+// The event_id lets a later server-side (Conversions API) copy of the same event be deduplicated.
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '', ch = '';
+    if (/^https?:\/\/t\.me\//i.test(h)) ch = 'telegram';
+    else if (/instagram\.com\//i.test(h)) ch = 'instagram';
+    else if (/^tel:/i.test(h)) ch = 'phone';
+    if (!ch) return;
+    var id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    var place = (a.className || 'link') + ' @ ' + location.pathname;
+    if (window.fbq) window.fbq('track', 'Contact', { content_name: ch, content_category: place }, { eventID: id });
+    if (window.gtag) window.gtag('event', 'contact_click', { channel: ch, link_url: h.split('?')[0], placement: place });
+    if (window.clarity) window.clarity('set', 'contact', ch);
+  }, true);
+})();
+
 (function () {
   var b = document.querySelector('.burger'), n = document.getElementById('nav');
   if (b && n) {

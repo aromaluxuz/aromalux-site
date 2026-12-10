@@ -148,7 +148,7 @@ def render_lang(env, lang, prod, css, js, fonts_css=''):
     other = 'uz' if lang == 'ru' else 'ru'
     switch_label = 'Oʻzbekcha' if lang == 'ru' else 'Русский'
     common = dict(
-        prod=prod, lang=lang, _=_, c=C.CONTACT, points=K.POINTS, url=url, asset=asset, tg_icon=Markup(TG_ICON),
+        prod=prod, lang=lang, _=_, c=C.CONTACT, trk=C.TRACKING, points=K.POINTS, url=url, asset=asset, tg_icon=Markup(TG_ICON),
         css=Markup(css), js=Markup(js), fonts_css=Markup(fonts_css), site=C.SITE, founded=C.FOUNDED, year=datetime.date.today().year,
         ver=datetime.date.today().strftime('%Y%m%d'), font_preload='bx6ANxqUneKx06UkIXISn3F4Cl2I.woff2',
         price_from=C.PRICE_FROM, oil_from=C.OIL_FROM, switch_label=switch_label, proj_more=Bk.PROJECT['more'],
