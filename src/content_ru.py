@@ -12,7 +12,7 @@ SITE = 'https://aromalux.uz'
 #   GA4_ID:        Google Analytics 4 -> Admin -> Data streams -> Measurement ID (G-XXXXXXXXXX)
 #   CLARITY_ID:    Microsoft Clarity -> Settings -> Overview -> Project ID
 TRACKING = dict(
-    META_PIXEL_ID='',
+    META_PIXEL_ID='602090854826031',
     GA4_ID='',
     CLARITY_ID='',
 )
