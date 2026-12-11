@@ -422,7 +422,7 @@ def build(mode, out):
             '<IfModule mod_expires.c>\nExpiresActive On\nExpiresByType image/webp "access plus 1 month"\n'
             'ExpiresByType font/woff2 "access plus 1 year"\nExpiresByType text/css "access plus 1 week"\n'
             'ExpiresByType application/javascript "access plus 1 week"\n</IfModule>\n'
-            'RewriteEngine On\nRewriteCond %{HTTPS} off\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n'
+            'RewriteEngine On\nRewriteCond %{HTTP:X-Forwarded-Proto} =http\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n'
             'RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\nRewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]\n')
     return out
 
