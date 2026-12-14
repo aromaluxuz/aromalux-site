@@ -1,0 +1,38 @@
+{#- One article: a = article for this language (prepared in build.py: body blocks rendered to Markup). -#}
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    {% include '_crumbs.html' %}
+    <div class="eyebrow">{{ a.eyebrow }}</div>
+    <h1>{{ a.h1 }}</h1>
+    <p class="lead">{{ a.lead }}</p>
+    <p class="art-meta"><time datetime="{{ a.date }}">{{ a.date_h }}</time> · {{ a.read_h }} · {{ a.author }}</p>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap art">
+    <aside class="art-short" aria-label="{{ _('Коротко') }}">
+      <h2>{{ _('Коротко') }}</h2>
+      <ul class="ticks">{% for x in a.short %}<li>{{ x }}</li>{% endfor %}</ul>
+    </aside>
+    {{ a.html }}
+    <p class="art-cta"><a class="btn btn-ink" href="https://t.me/{{ c.tg }}?text={{ a.tg_q }}">{{ tg_icon }}{{ a.cta }}</a></p>
+  </div>
+</section>
+
+{% with faq_items=a.faq, faq_title=_('Частые вопросы'), faq_cls='tint' %}{% include '_faq.html' %}{% endwith %}
+{% include '_seealso.html' %}
+
+<section class="night cta-band">
+  <div class="wrap">
+    <h2>{{ a.cta_h }}</h2>
+    <p class="lead" style="margin:16px auto 0">{{ _('Напишите, какой у вас бизнес и площадь. Дадим до 5 пробников и подберём диффузор.') }}</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ a.tg_q }}">{{ tg_icon }}{{ a.cta }}</a>
+      <a class="btn btn-line" href="tel:{{ c.phone1_href }}">{{ c.phone1 }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

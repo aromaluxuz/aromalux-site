@@ -661,6 +661,8 @@ T_EXTRA = {
     'Ароматизация отелей': 'Mehmonxonalarni aromatlash',
     'Цены и пакеты': 'Narxlar va paketlar',
     'Подробнее для бизнеса': 'Biznes uchun batafsil',
+    'Статьи': 'Maqolalar', 'Коротко': 'Qisqacha', 'Читать': 'Oʻqish', 'Статьи AROMALUX': 'AROMALUX maqolalari',
+    '%d мин чтения': '%d daqiqa oʻqish',
 }
 
 # Cards of related pages: page id -> (title, text).
@@ -670,11 +672,30 @@ SEE = {
            'arenda': ('Аренда диффузоров', 'Покупка или аренда для бизнеса и сетей'),
            'dom': ('Для дома и авто', 'Smart Slim, Smart 100, Pro 200 и Pro Drive'),
            'biznes': ('Для бизнеса', 'Ароматы по отраслям и исследования'),
-           'proekt': ('Индивидуальный проект', 'Для больших объектов, сетей и вентиляции')},
+           'proekt': ('Индивидуальный проект', 'Для больших объектов, сетей и вентиляции'),
+           'stati': ('Статьи', 'Как выбрать диффузор и аромат: советы и расчёты')},
     'uz': {'diffuzory': ('Diffuzorlar', '30–1000 m² uchun modellar, solishtirish va narxlar'),
            'aromaty': ('Aromatlar katalogi', '19 ta AROMALUX aromamoyi: notalar va qayerga mos'),
            'arenda': ('Diffuzorlar ijarasi', 'Biznes va tarmoqlar uchun sotib olish yoki ijara'),
            'dom': ('Uy va avto uchun', 'Smart Slim, Smart 100, Pro 200 va Pro Drive'),
            'biznes': ('Biznes uchun', 'Sohalar boʻyicha aromatlar va tadqiqotlar'),
-           'proekt': ('Individual loyiha', 'Katta obyektlar, tarmoqlar va ventilyatsiya uchun')},
+           'proekt': ('Individual loyiha', 'Katta obyektlar, tarmoqlar va ventilyatsiya uchun'),
+           'stati': ('Maqolalar', 'Diffuzor va aromatni qanday tanlash: maslahatlar va hisob-kitoblar')},
+}
+
+
+# ---------- /stati/ (14.12.2026): хаб статей. Сами статьи: src/stati/*.py ----------
+STATI_HUB = {
+    'ru': dict(title='Статьи об ароматизации помещений | AROMALUX',
+               desc='Как выбрать диффузор и аромат, сколько масла нужно, советы для отелей, кафе, салонов, офисов и дома. '
+                    'Статьи AROMALUX на русском и узбекском.',
+               crumb='Статьи', eyebrow='Статьи AROMALUX', h1='Статьи об ароматизации помещений',
+               lead='Отвечаем на вопросы, которые нам задают чаще всего: как выбрать диффузор и аромат, сколько это стоит '
+                    'и как ароматизировать отель, кафе, салон, офис или дом.'),
+    'uz': dict(title='Xonalarni aromatlash haqida maqolalar | AROMALUX',
+               desc='Diffuzor va aromatni qanday tanlash, qancha moy kerak, mehmonxona, kafe, salon, ofis va uy uchun '
+                    'maslahatlar. AROMALUX maqolalari rus va oʻzbek tillarida.',
+               crumb='Maqolalar', eyebrow='AROMALUX maqolalari', h1='Xonalarni aromatlash haqida maqolalar',
+               lead='Bizga eng koʻp beriladigan savollarga javob beramiz: diffuzor va aromatni qanday tanlash, bu qancha turadi '
+                    'va mehmonxona, kafe, salon, ofis yoki uyni qanday aromatlash.'),
 }

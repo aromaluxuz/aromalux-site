@@ -1,0 +1,24 @@
+{#- Articles hub: items = [dict(url, h1, lead, date, date_h, read_h)]. -#}
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    {% include '_crumbs.html' %}
+    <div class="eyebrow">{{ hub.eyebrow }}</div>
+    <h1>{{ hub.h1 }}</h1>
+    <p class="lead">{{ hub.lead }}</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid g3">
+      {%- for it in items %}
+      <a class="card ind art-card" href="{{ it.url }}"><div><p class="art-date"><time datetime="{{ it.date }}">{{ it.date_h }}</time> · {{ it.read_h }}</p><h2>{{ it.h1 }}</h2><p>{{ it.lead }}</p></div><span class="go">{{ _('Читать') }} →</span></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% include '_seealso.html' %}
+{% endblock %}

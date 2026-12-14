@@ -29,6 +29,9 @@ import content_samarkand as S  # noqa: E402
 import content_cases as V  # noqa: E402
 import content_pages as P  # noqa: E402
 import latin  # noqa: E402
+import stati  # noqa: E402
+
+ARTICLES = stati.load()
 
 # Uzbek pages in the new Latin (Ö Ğ Ş Ç, law ZRU-1184), project rule since 12.2026. False = current Latin (oʻ gʻ sh ch).
 UZ_NEW_LATIN = True
@@ -56,7 +59,14 @@ for _pid, _slug in _NEW.items():
 for _slug in P.IND_ORDER:
     PAGES[('ru', 'ind-' + _slug)] = ('/biznes/%s/' % _slug, 'biznes-%s.html' % _slug)
     PAGES[('uz', 'ind-' + _slug)] = ('/uz/biznes/%s/' % _slug, 'uz-biznes-%s.html' % _slug)
-PAGE_IDS = ('home', 'biznes', 'diffuzory', 'aromaty', 'arenda', 'dom') + tuple('ind-' + x for x in P.IND_ORDER) + ('samarkand',)
+PAGES[('ru', 'stati')] = ('/stati/', 'stati.html')
+PAGES[('uz', 'stati')] = ('/uz/stati/', 'uz-stati.html')
+for _a in ARTICLES:
+    PAGES[('ru', 'st-' + _a['slug'])] = ('/stati/%s/' % _a['slug'], 'stati-%s.html' % _a['slug'])
+    PAGES[('uz', 'st-' + _a['slug'])] = ('/uz/stati/%s/' % _a['slug'], 'uz-stati-%s.html' % _a['slug'])
+PAGE_IDS = (('home', 'biznes', 'diffuzory', 'aromaty', 'arenda', 'dom') + tuple('ind-' + x for x in P.IND_ORDER) + ('samarkand',)
+            + (('stati',) + tuple('st-' + a['slug'] for a in ARTICLES) if ARTICLES else ()))
+LASTMOD = {'st-' + a['slug']: a['updated'] for a in ARTICLES}
 MODEL_IDS = {m['name']: m['id'] for m in C.MODELS}
 
 
@@ -152,6 +162,7 @@ def render_lang(env, lang, prod, css, js, fonts_css=''):
         css=Markup(css), js=Markup(js), fonts_css=Markup(fonts_css), site=C.SITE, founded=C.FOUNDED, year=datetime.date.today().year,
         ver=datetime.date.today().strftime('%Y%m%d'), font_preload='bx6ANxqUneKx06UkIXISn3F4Cl2I.woff2',
         price_from=C.PRICE_FROM, oil_from=C.OIL_FROM, switch_label=switch_label, proj_more=Bk.PROJECT['more'],
+        has_stati=bool(ARTICLES),
         tg_kp=q(_('Здравствуйте! Мы юрлицо, хотим получить коммерческое предложение. Компания, объект и площадь: ')),
         tg_hello=q(_('Здравствуйте! Хочу подобрать аромат для бизнеса.')),
         tg_samples=q(_('Здравствуйте! Хочу получить пробники ароматов. Мой бизнес и площадь: ')),
@@ -286,6 +297,8 @@ def render_lang(env, lang, prod, css, js, fonts_css=''):
         switch_href=url('samarkand', other), jsonld=sam_ld, s=st, p=pt, quiz_json='', crumbs=sam_crumbs)
     out = dict(home=home, biznes=biz, aromaty=cat, samarkand=sam)
     out.update(render_new(env, lang, K, Bk, _, url, common, packages, models, cases, case_ld, alts, nav_for, other))
+    if ARTICLES:
+        out.update(render_stati(env, lang, _, url, common, alts, nav_for, other))
     return out
 
 
@@ -367,6 +380,104 @@ def render_new(env, lang, K, Bk, _, url, common, packages, models, cases, case_l
     return out
 
 
+MONTHS = {'ru': ('января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'),
+          'uz': ('yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr')}
+
+
+def date_h(iso, lang):
+    d = datetime.date.fromisoformat(iso)
+    m = MONTHS[lang][d.month - 1]
+    return '%d %s %d' % (d.day, m, d.year) if lang == 'ru' else '%d-yil %d-%s' % (d.year, d.day, m)
+
+
+_LINK = re.compile(r'\[([^\]]+)\]\(([a-z0-9-]+)(?:#([a-z0-9-]+))?\)')
+
+
+def inline(text, url):
+    """Article text: escape, **bold**, [text](page_id#anchor) -> site link. Unknown page id fails the build."""
+    s = str(escape(text))
+    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    return _LINK.sub(lambda m: '<a href="%s%s">%s</a>' % (url(m.group(2)), '#' + m.group(3) if m.group(3) else '', m.group(1)), s)
+
+
+def article_html(body, url):
+    h = []
+    for kind, val in body:
+        if kind == 'h2':
+            h.append('<h2>%s</h2>' % inline(val, url))
+        elif kind == 'p':
+            h.append('<p>%s</p>' % inline(val, url))
+        elif kind == 'tip':
+            h.append('<p class="art-tip">%s</p>' % inline(val, url))
+        elif kind in ('ul', 'ol'):
+            h.append('<%s>%s</%s>' % (kind, ''.join('<li>%s</li>' % inline(x, url) for x in val), kind))
+        elif kind == 'table':
+            head = ''.join('<th>%s</th>' % escape(c) for c in val['cols'])
+            rows = ''.join('<tr><th scope="row">%s</th>%s</tr>' % (
+                inline(r[0], url), ''.join('<td data-label="%s">%s</td>' % (escape(val['cols'][i + 1]), inline(x, url))
+                                           for i, x in enumerate(r[1:]))) for r in val['rows'])
+            h.append('<div class="tbl-wrap"><table class="tbl"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (head, rows))
+        else:
+            raise ValueError('Неизвестный блок статьи: %s' % kind)
+    return Markup('\n'.join(h))
+
+
+def words(a):
+    txt = ' '.join([a['lead']] + a['short'] + [x if isinstance(x, str) else ' '.join(
+        x if isinstance(x, list) else [' '.join(r) for r in x['rows']]) for _k, x in a['body']] + [q_ + ' ' + a_ for q_, a_ in a['faq']])
+    return len(re.findall(r'\w+', txt))
+
+
+def render_stati(env, lang, _, url, common, alts, nav_for, other):
+    """Articles: hub /stati/ (/uz/stati/) and one page per article. Content: src/stati/*.py, plan: src/stati/README.md."""
+    out = {}
+    SEE = P.SEE[lang]
+    hub = P.STATI_HUB[lang]
+    author = stati.AUTHOR[lang]
+
+    def page_url(pid):
+        return C.SITE + PAGES[(lang, pid)][0]
+
+    def see(ids):
+        return [(SEE[i][0], url(i), SEE[i][1]) for i in ids]
+
+    def render(tpl, pid, title, desc, crumbs, jsonld, **kw):
+        return env.get_template(tpl).render(
+            **common, fragment=False, title=title, description=desc, current=url('stati'), nav=nav_for(pid),
+            canonical=page_url(pid), alts=alts(pid), switch_href=url(pid, other), crumbs=crumbs,
+            jsonld=jsonld + [common['crumbs_ld'](crumbs)], quiz_json='', **kw)
+
+    items = []
+    for art in ARTICLES:
+        a = dict(art[lang])
+        pid = 'st-' + art['slug']
+        n = words(a)
+        a.update(date=art['date'], date_h=date_h(art['date'], lang), html=article_html(a['body'], url), tg_q=q(a['tg']),
+                 read_h=(_('%d мин чтения') % max(1, round(n / 170))), author=author['name'],
+                 eyebrow=_('Статьи AROMALUX'))
+        items.append(dict(url=url(pid), h1=a['h1'], lead=a['lead'], date=art['date'], date_h=a['date_h'], read_h=a['read_h']))
+        crumbs = common['crumbs_for']((hub['crumb'], url('stati')), (a['crumb'], url(pid)))
+        others = [x for x in ARTICLES if x is not art][:2]
+        see_also = see(art['see']) + [(x[lang]['h1'], url('st-' + x['slug']), x[lang]['lead'][:110].rsplit(' ', 1)[0] + '…')
+                                      for x in others]
+        post = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': a['h1'], 'description': a['desc'],
+                'inLanguage': lang, 'datePublished': art['date'], 'dateModified': art['updated'],
+                'author': {'@type': 'Organization', 'name': author['name'], 'url': C.SITE},
+                'publisher': {'@id': C.SITE + '/#org'}, 'mainEntityOfPage': page_url(pid),
+                'image': C.SITE + '/assets/img/' + art.get('image', 'og-aromalux.jpg'),
+                'keywords': ', '.join(art.get('keywords', {}).get(lang, [])), 'wordCount': n}
+        out[pid] = render('statya.html', pid, a['title'], a['desc'], crumbs, [ld(post), faq_ld(a['faq'], lang, page_url(pid))],
+                          a=a, see_also=see_also, og_type='article')
+    crumbs = common['crumbs_for']((hub['crumb'], url('stati')))
+    blog = {'@context': 'https://schema.org', '@type': 'Blog', 'name': hub['h1'], 'url': page_url('stati'), 'inLanguage': lang,
+            'publisher': {'@id': C.SITE + '/#org'},
+            'blogPost': [{'@type': 'BlogPosting', 'headline': it['h1'], 'url': C.SITE + PAGES[(lang, 'st-' + art['slug'])][0],
+                          'datePublished': art['date']} for it, art in zip(items, ARTICLES)]}
+    out['stati'] = render('stati.html', 'stati', hub['title'], hub['desc'], crumbs, [ld(blog)], hub=hub, items=items,
+                          see_also=see(['diffuzory', 'aromaty', 'biznes']))
+    return out
+
+
 def build(mode, out):
     prod = mode == 'prod'
     env = Environment(loader=FileSystemLoader(os.path.join(HERE, 'templates')), autoescape=select_autoescape(['html']))
@@ -412,7 +523,7 @@ def build(mode, out):
             links = ''.join('    <xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>\n' % (hl, C.SITE, PAGES[(lg, page)][0])
                             for hl, lg in (('ru', 'ru'), ('uz', 'uz'), ('x-default', 'ru')))
             for lg in ('ru', 'uz'):
-                urls += '  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n%s  </url>\n' % (C.SITE, PAGES[(lg, page)][0], today, links)
+                urls += '  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n%s  </url>\n' % (C.SITE, PAGES[(lg, page)][0], LASTMOD.get(page, today), links)
         open(os.path.join(out, 'sitemap.xml'), 'w').write(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '</urlset>\n')
@@ -459,6 +570,9 @@ def llms():
              '- Oʻzbekcha: [bosh sahifa](%s/uz/), [biznes uchun](%s/uz/biznes/), [diffuzorlar](%s/uz/diffuzory/), [ijara](%s/uz/arenda/)' % ((C.SITE,) * 4),
              '', '## Диффузоры', '']
     lines += ['- %s: %s. %s' % (m['name'], m['area'], '; '.join(m['facts'])) for m in C.MODELS]
+    if ARTICLES:
+        lines += ['', '## Статьи', '', '- [Все статьи](%s/stati/)' % C.SITE]
+        lines += ['- [%s](%s/stati/%s/): %s' % (a['ru']['h1'], C.SITE, a['slug'], a['ru']['desc']) for a in ARTICLES]
     lines += ['', '## Клиенты', '', ', '.join(k['name'] for k in C.CLIENTS)]
     lines += ['', '## Контакты', '']
     lines += ['- %s: %s, %s. %s' % (p['city'], p['addr'], p['note'], p['hours']) for p in C.POINTS]

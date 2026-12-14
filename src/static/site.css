@@ -472,3 +472,20 @@ body.lb-open{overflow:hidden}
 .nav a{white-space:nowrap}
 @media (min-width:981px) and (max-width:1199px){.hdr .wrap{gap:14px}.nav{gap:13px}.nav a{font-size:13px;letter-spacing:.01em}.hdr .btn{margin-left:0}}
 @media (min-width:981px) and (max-width:1060px){.logo img{height:22px}.hdr .btn-hdr .tg-ico{display:none}}
+
+/* Articles /stati/ (14.12.2026) */
+.art-meta{margin-top:18px;font-size:14px;color:var(--cream-2)}
+.art-sec{padding-top:64px}
+.art{max-width:800px}
+.art h2{font-size:clamp(26px,3.2vw,36px);margin:46px 0 14px}
+.art p{margin:0 0 14px}
+.art ul:not(.ticks),.art ol{margin:0 0 16px;padding-left:22px}
+.art li{margin:0 0 8px}
+.art a{color:var(--accent)}
+.art .tbl-wrap{margin:6px 0 18px}
+.art-short{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:8px}
+.art-short h2{font:13px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0}
+.art-tip{border-left:3px solid var(--accent);background:var(--bg-2);padding:16px 20px;border-radius:0 var(--r) var(--r) 0;margin:28px 0 8px}
+.art-cta{margin-top:26px}
+.art-card h2{font-size:24px}
+.art-date{font-size:13px;color:var(--ink-2);margin:0 0 8px}
