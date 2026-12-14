@@ -13,7 +13,7 @@
 {%- for hl, href in alts %}
 <link rel="alternate" hreflang="{{ hl }}" href="{{ href }}">
 {%- endfor %}
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ og_type|default('website') }}">
 <meta property="og:site_name" content="AROMALUX">
 <meta property="og:locale" content="{{ 'uz_UZ' if lang == 'uz' else 'ru_RU' }}">
 <meta property="og:title" content="{{ title }}">
@@ -105,6 +105,9 @@
           <li><a href="{{ url('arenda') }}">{{ _('Аренда диффузоров') }}</a></li>
           <li><a href="{{ url('dom') }}">{{ _('Для дома и авто') }}</a></li>
           <li><a href="{{ url('biznes') }}">{{ _('Аромамаркетинг для бизнеса') }}</a></li>
+          {%- if has_stati %}
+          <li><a href="{{ url('stati') }}">{{ _('Статьи') }}</a></li>
+          {%- endif %}
           {%- for o in ind_pages %}
           <li><a href="{{ o.page }}">{{ o.title }}</a></li>
           {%- endfor %}
