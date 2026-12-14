@@ -395,6 +395,8 @@ _LINK = re.compile(r'\[([^\]]+)\]\(([a-z0-9-]+)(?:#([a-z0-9-]+))?\)')
 
 def inline(text, url):
     """Article text: escape, **bold**, [text](page_id#anchor) -> site link. Unknown page id fails the build."""
+    if re.search(r'\]\((?:https?:|www\.)|https?://', text):
+        raise ValueError('Внешняя ссылка в статье (правило 7 в src/stati/README.md): %s' % text[:80])
     s = str(escape(text))
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     return _LINK.sub(lambda m: '<a href="%s%s">%s</a>' % (url(m.group(2)), '#' + m.group(3) if m.group(3) else '', m.group(1)), s)
