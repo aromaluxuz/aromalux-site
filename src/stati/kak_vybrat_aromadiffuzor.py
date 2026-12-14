@@ -20,7 +20,7 @@ ARTICLE = {
         crumb='Как выбрать аромадиффузор',
         h1='Как выбрать аромадиффузор для помещения',
         lead='Чтобы аромат был ровным и не раздражал, диффузор подбирают по площади, типу помещения и тому, как его '
-             'удобно обслуживать. Разбираем по шагам: таблица моделей, расчёт масла и ошибки, которые мы видим чаще всего.',
+             'удобно обслуживать. Разбираем по шагам: таблица моделей, расчёт масла и ошибки, которых лучше избежать.',
         short=[
             'Считайте площадь зоны, которую нужно наполнить ароматом, а не всего здания.',
             'До 100 м² хватает одного компактного диффузора, на 200–350 м² нужен Pro 200 или Pro 300, '
@@ -111,8 +111,8 @@ ARTICLE = {
         crumb='Aromadiffuzorni qanday tanlash',
         h1='Xona uchun aromadiffuzorni qanday tanlash kerak',
         lead='Aromat bir tekis boʻlishi va bezovta qilmasligi uchun diffuzor maydon, xona turi va unga xizmat koʻrsatish '
-             'qulayligiga qarab tanlanadi. Qadamma-qadam koʻrib chiqamiz: modellar jadvali, moy hisobi va biz eng koʻp '
-             'uchratadigan xatolar.',
+             'qulayligiga qarab tanlanadi. Qadamma-qadam koʻrib chiqamiz: modellar jadvali, moy hisobi va yoʻl qoʻymaslik '
+             'kerak boʻlgan xatolar.',
         short=[
             'Butun bino emas, aromat kerak boʻlgan zona maydonini hisoblang.',
             '100 m² gacha bitta ixcham diffuzor yetadi, 200–350 m² uchun Pro 200 yoki Pro 300 kerak, '
