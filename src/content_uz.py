@@ -193,7 +193,8 @@ T = {
     'Ваш вариант': 'Sizning variantingiz',
     'Диффузор AROMALUX': 'AROMALUX diffuzori',
     'Ароматы для пробы': 'Sinab koʻrish uchun aromatlar',
-    'Получить пробники': 'Namunalarni olish',
+    'Узнать цену': 'Narxni bilish',
+    'Здравствуйте! Хочу узнать цену. Мой бизнес и площадь: ': 'Assalomu alaykum! Narxni bilmoqchiman. Biznesim va maydon: ',
     'Подробнее →': 'Batafsil →',
     # clients
     'Нам доверяют': 'Bizga ishonishadi',
@@ -384,7 +385,8 @@ T.update({
     'Хочу пробник': 'Namuna olmoqchiman',
     'Не знаете, какой выбрать?': 'Qaysi birini tanlashni bilmayapsizmi?',
     'Расскажите о помещении, подберём 3–5 ароматов и дадим пробники бесплатно.': 'Xonangiz haqida aytib bering, 3–5 ta aromat tanlab, namunalarni bepul beramiz.',
-    'Получить пробники': 'Namunalarni olish',
+    'Узнать цену': 'Narxni bilish',
+    'Здравствуйте! Хочу узнать цену. Мой бизнес и площадь: ': 'Assalomu alaykum! Narxni bilmoqchiman. Biznesim va maydon: ',
     'Масла для автоматических диффузоров, без воды и спирта. От %s сум за 100 г, на 100 м² уходит примерно 50–100 г в месяц. Дадим до 5 пробников бесплатно.':
         'Avtomatik diffuzorlar uchun moylar, suv va spirtsiz. 100 g uchun %s soʻmdan, 100 m² ga oyiga taxminan 50–100 g ketadi. 5 tagacha namunani bepul beramiz.',
     'Здравствуйте! Хочу пробник аромата %s. Мой бизнес и площадь: ': 'Assalomu alaykum! %s aromati namunasini olmoqchiman. Biznesim va maydoni: ',
