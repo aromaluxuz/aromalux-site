@@ -640,7 +640,7 @@ T_EXTRA = {
     'Диффузор': 'Diffuzor', 'подберём по пробникам': 'namunalar boʻyicha tanlaymiz',
     'Наши клиенты в этой сфере': 'Bu sohadagi mijozlarimiz', 'Отзыв клиента': 'Mijoz fikri',
     'Исследование': 'Tadqiqot', 'Другие отрасли': 'Boshqa sohalar', 'Все отрасли и исследования': 'Barcha sohalar va tadqiqotlar',
-    'Подобрать аромат для бизнеса': 'Biznes uchun aromat tanlash', 'Узнать цену и условия': 'Narx va shartlarni bilish',
+    'Подобрать аромат для бизнеса': 'Biznes uchun aromat tanlash', 'Узнать цену': 'Narxni bilish',
     'Смотрите также': 'Shuningdek qarang', 'Диффузоры': 'Diffuzorlar', 'Аренда диффузоров': 'Diffuzorlar ijarasi',
     'Для дома и авто': 'Uy va avto uchun', 'Разделы': 'Boʻlimlar', 'Для бизнеса': 'Biznes uchun',
     'Все модели, сравнение и вопросы': 'Barcha modellar, solishtirish va savollar',
