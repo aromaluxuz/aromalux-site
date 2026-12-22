@@ -565,6 +565,7 @@ def build(mode, out):
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '</urlset>\n')
         open(os.path.join(out, 'llms.txt'), 'w', encoding='utf-8').write(llms())
+        open(os.path.join(out, C.INDEXNOW_KEY + '.txt'), 'w', encoding='utf-8').write(C.INDEXNOW_KEY)
         open(os.path.join(out, '.htaccess'), 'w').write(
             'DirectoryIndex index.html\nAddDefaultCharset utf-8\nAddType image/webp .webp\nAddType font/woff2 .woff2\n'
             '<IfModule mod_expires.c>\nExpiresActive On\nExpiresByType image/webp "access plus 1 month"\n'
