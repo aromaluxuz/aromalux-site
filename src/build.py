@@ -568,7 +568,9 @@ def build(mode, out):
             '<IfModule mod_expires.c>\nExpiresActive On\nExpiresByType image/webp "access plus 1 month"\n'
             'ExpiresByType font/woff2 "access plus 1 year"\nExpiresByType text/css "access plus 1 week"\n'
             'ExpiresByType application/javascript "access plus 1 week"\n</IfModule>\n'
-            'RewriteEngine On\nRewriteCond %{HTTP:X-Forwarded-Proto} =http\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n'
+            # Мусорные адреса от старого сайта (/?shop/products/123, /?ctg/…, /?p=41): отвечаем 410, чтобы поисковики их забыли
+            'RewriteEngine On\nRewriteCond %{QUERY_STRING} ^(shop(/|_id)|ctg/|f/|p=[0-9]+$)\nRewriteRule ^$ - [G,L]\n'
+            'RewriteCond %{HTTP:X-Forwarded-Proto} =http\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n'
             'RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\nRewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]\n')
     return out
 
