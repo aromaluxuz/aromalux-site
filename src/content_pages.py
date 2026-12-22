@@ -15,9 +15,9 @@ META = {
         biznes=('Аромамаркетинг для бизнеса: ароматы по отраслям | AROMALUX',
                 'Какие ароматы используют отели, кафе, салоны, офисы, клиники и магазины, что это даёт по данным '
                 'исследований и какой диффузор AROMALUX выбрать.'),
-        aromaty=('Аромамасла для диффузоров: каталог 19 ароматов | AROMALUX',
-                 '19 аромамасел AROMALUX для бизнеса и дома: свежие, цветочные, древесные, восточные и десертные. '
-                 'Ноты, где подходят, от 150 000 сум за 100 г, пробники бесплатно.'),
+        aromaty=('Аромамасло для диффузора в Ташкенте: 19 видов | AROMALUX',
+                 'Аромамасла для диффузора в Ташкенте: 19 ароматов для бизнеса и дома, флаконы 100 и 200 г. Ноты, расход, '
+                 'пробники бесплатно, доставка по Узбекистану.'),
         samarkand=('Ароматизация помещений в Самарканде | AROMALUX',
                    'AROMALUX в Самарканде: ул. Рудаки, 103 (Fosfor, 2-й этаж), ежедневно 9:00–22:00. Диффузоры от '
                    '550 000 сум, масла от 150 000 сум, до 5 пробников бесплатно.'),
@@ -29,16 +29,16 @@ META = {
         biznes=('Biznes uchun aromamarketing: sohalar aromatlari | AROMALUX',
                 'Mehmonxona, kafe, salon, ofis, klinika va doʻkonlar qaysi aromatlardan foydalanadi, tadqiqotlarga '
                 'koʻra bu nima beradi va qaysi AROMALUX diffuzorini tanlash kerak.'),
-        aromaty=('Diffuzorlar uchun aromamoylar: 19 aromat | AROMALUX',
-                 'Biznes va uy uchun 19 ta AROMALUX aromamoyi: yangi, gulli, yogʻochli, sharqona va desertli. '
-                 'Notalar, qayerga mos, 100 g uchun 150 000 soʻmdan, bepul namunalar.'),
+        aromaty=('Toshkentda diffuzor uchun aromamoy: 19 tur | AROMALUX',
+                 'Toshkentda diffuzor uchun aromamoylar: biznes va uy uchun 19 aromat, 100 va 200 g flakon. Notalar, sarf, '
+                 'bepul namunalar, Oʻzbekiston boʻylab yetkazish.'),
         samarkand=('Samarqandda xonalarni aromatlash | AROMALUX',
                    'Samarqanddagi AROMALUX: Rudakiy koʻchasi, 103 (Fosfor, 2-qavat), har kuni 9:00–22:00. '
                    'Diffuzorlar 550 000 soʻmdan, moylar 150 000 soʻmdan, 5 tagacha bepul namuna.'),
     ),
 }
 HOME_EYEBROW = {'ru': 'Ароматизация помещений в Ташкенте', 'uz': 'Toshkentda xonalarni aromatlash'}
-AROMATY_H1 = {'ru': 'Аромамасла для диффузоров: каталог ароматов', 'uz': 'Diffuzorlar uchun aromamoylar: aromatlar katalogi'}
+AROMATY_H1 = {'ru': 'Аромамасла для диффузора в Ташкенте', 'uz': 'Toshkentda diffuzor uchun aromamoylar'}
 
 NAV = {
     'ru': [('biznes', 'Для бизнеса'), ('diffuzory', 'Диффузоры'), ('aromaty', 'Ароматы'), ('dom', 'Для дома и авто'),

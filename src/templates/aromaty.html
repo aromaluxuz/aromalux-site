@@ -33,6 +33,23 @@
   </div>
 </section>
 {%- endfor %}
+<section id="kak-vybrat">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ p.how_h }}</h2></div>
+    <div class="grid g3">
+      {%- for h, t in p.how %}
+      <div class="card how"><h3>{{ h }}</h3><p>{{ t }}</p></div>
+      {%- endfor %}
+    </div>
+    <div class="head" style="margin-top:56px"><h2 class="h2">{{ p.last_h }}</h2><p class="lead">{{ p.last_p }}</p></div>
+    <div class="tbl-wrap">
+      <table class="tbl tbl-keep">
+        <thead><tr>{% for x in p.last_head %}<th scope="col">{{ x }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for r in p.last %}<tr>{% for x in r %}{% if loop.first %}<th scope="row">{{ x }}</th>{% else %}<td>{{ x }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  </div>
+</section>
 <section id="otrasli" class="tint">
   <div class="wrap">
     <div class="head">
@@ -47,6 +64,7 @@
     <p class="oil"><a class="more" href="{{ url('diffuzory') }}">{{ _('Диффузоры') }} →</a> · <a class="more" href="{{ url('dom') }}">{{ _('Для дома и авто') }} →</a></p>
   </div>
 </section>
+{% with faq_items=p.faq, faq_title=_('Частые вопросы'), faq_cls='' %}{% include '_faq.html' %}{% endwith %}
 <section class="night cta-band">
   <div class="wrap">
     <h2 class="h2">{{ _('Не знаете, какой выбрать?') }}</h2>
