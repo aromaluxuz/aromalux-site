@@ -489,3 +489,16 @@ body.lb-open{overflow:hidden}
 .art-cta{margin-top:26px}
 .art-card h2{font-size:24px}
 .art-date{font-size:13px;color:var(--ink-2);margin:0 0 8px}
+
+/* Dealers: home announcement and /dileram/ (22.12.2026) */
+.dl-band{background:linear-gradient(180deg,#e2c27e,#d6b26a);color:#1a130b;padding:26px 0}
+.dl-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
+.dl-band h2{font-size:clamp(26px,3vw,34px)}
+.dl-band p{margin-top:6px}
+.dl-band .btn-ink{background:#1a130b;color:#f4ead8}
+.dl-band .btn-ink:focus-visible{outline-color:#1a130b}
+.dl-card h3{font-size:23px}
+.dl-card p{margin-top:8px;color:var(--ink-2)}
+#komu .steps{margin-top:22px}#komu .ticks{margin-top:22px}
+@media (min-width:901px){#komu .g2{gap:20px 56px}#komu .steps{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){#komu .g2>div+div{margin-top:24px}}

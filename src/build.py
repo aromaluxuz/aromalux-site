@@ -26,6 +26,7 @@ import content_uz as CU  # noqa: E402
 import content_biznes_uz as BU  # noqa: E402
 import content_aromas as A  # noqa: E402
 import content_samarkand as S  # noqa: E402
+import content_dilery as DL  # noqa: E402
 import content_cases as V  # noqa: E402
 import content_pages as P  # noqa: E402
 import latin  # noqa: E402
@@ -59,12 +60,16 @@ for _pid, _slug in _NEW.items():
 for _slug in P.IND_ORDER:
     PAGES[('ru', 'ind-' + _slug)] = ('/biznes/%s/' % _slug, 'biznes-%s.html' % _slug)
     PAGES[('uz', 'ind-' + _slug)] = ('/uz/biznes/%s/' % _slug, 'uz-biznes-%s.html' % _slug)
+if DL.ACTIVE:
+    PAGES[('ru', 'dilery')] = ('/dileram/', 'dileram.html')
+    PAGES[('uz', 'dilery')] = ('/uz/dileram/', 'uz-dileram.html')
 PAGES[('ru', 'stati')] = ('/stati/', 'stati.html')
 PAGES[('uz', 'stati')] = ('/uz/stati/', 'uz-stati.html')
 for _a in ARTICLES:
     PAGES[('ru', 'st-' + _a['slug'])] = ('/stati/%s/' % _a['slug'], 'stati-%s.html' % _a['slug'])
     PAGES[('uz', 'st-' + _a['slug'])] = ('/uz/stati/%s/' % _a['slug'], 'uz-stati-%s.html' % _a['slug'])
 PAGE_IDS = (('home', 'biznes', 'diffuzory', 'aromaty', 'arenda', 'dom') + tuple('ind-' + x for x in P.IND_ORDER) + ('samarkand',)
+            + (('dilery',) if DL.ACTIVE else ())
             + (('stati',) + tuple('st-' + a['slug'] for a in ARTICLES) if ARTICLES else ()))
 LASTMOD = {'st-' + a['slug']: a['updated'] for a in ARTICLES}
 MODEL_IDS = {m['name']: m['id'] for m in C.MODELS}
@@ -162,7 +167,7 @@ def render_lang(env, lang, prod, css, js, fonts_css=''):
         css=Markup(css), js=Markup(js), fonts_css=Markup(fonts_css), site=C.SITE, founded=C.FOUNDED, year=datetime.date.today().year,
         ver=datetime.date.today().strftime('%Y%m%d'), font_preload='bx6ANxqUneKx06UkIXISn3F4Cl2I.woff2',
         price_from=C.PRICE_FROM, oil_from=C.OIL_FROM, switch_label=switch_label, proj_more=Bk.PROJECT['more'],
-        has_stati=bool(ARTICLES),
+        has_stati=bool(ARTICLES), dealers=DL.TEXT[lang] if DL.ACTIVE else None,
         tg_kp=q(_('Здравствуйте! Мы юрлицо, хотим получить коммерческое предложение. Компания, объект и площадь: ')),
         tg_hello=q(_('Здравствуйте! Хочу подобрать аромат для бизнеса.')),
         tg_samples=q(_('Здравствуйте! Хочу получить пробники ароматов. Мой бизнес и площадь: ')),
@@ -351,6 +356,12 @@ def render_new(env, lang, K, Bk, _, url, common, packages, models, cases, case_l
            'url': page_url('arenda')}
     out['arenda'] = render('arenda.html', 'arenda', r['title'], r['desc'], cr, [ld(svc), faq_ld(r['faq'], lang, page_url('arenda'))],
                            p=r, see_also=see('diffuzory', 'biznes', 'proekt'))
+    # dealers
+    if DL.ACTIVE:
+        dl = dict(DL.TEXT[lang]); dl['tg_q'] = q(dl['tg'])
+        cr = crumbs_for((dl['crumb'], url('dilery')))
+        out['dilery'] = render('dilery.html', 'dilery', dl['title'], dl['desc'], cr, [faq_ld(dl['faq'], lang, page_url('dilery'))],
+                               p=dl, see_also=see('diffuzory', 'aromaty', 'biznes'))
     # home and car
     h = dict(P.DOM[lang]); h['tg_q'] = q(h['tg']); h['tg_car_q'] = q(h['tg_car']); h['tg_gift_q'] = q(h['tg_gift'])
     cr = crumbs_for((h['crumb'], url('dom')))
@@ -570,6 +581,7 @@ def llms():
              '- [Для дома и авто](%s/dlya-doma-i-avto/): Smart Slim, Smart 100, Pro 200, Pro Drive, ароматы для дома, подарки' % C.SITE,
              ] + ['- [%s](%s/biznes/%s/): зоны, ароматы, диффузоры и вопросы' % (P.IND['ru'][k]['h1'], C.SITE, k) for k in P.IND_ORDER] + [
              '- [Самарканд](%s/samarkand/): точка AROMALUX в Самарканде, адрес, часы, вопросы' % C.SITE,
+             ] + (['- [Дилерам](%s/dileram/): приглашаем дилеров в Хорезме и Каракалпакстане, условия и заявка' % C.SITE] if DL.ACTIVE else []) + [
              '- Oʻzbekcha: [bosh sahifa](%s/uz/), [biznes uchun](%s/uz/biznes/), [diffuzorlar](%s/uz/diffuzory/), [ijara](%s/uz/arenda/)' % ((C.SITE,) * 4),
              '', '## Диффузоры', '']
     lines += ['- %s: %s. %s' % (m['name'], m['area'], '; '.join(m['facts'])) for m in C.MODELS]

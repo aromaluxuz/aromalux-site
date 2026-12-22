@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    {% include '_crumbs.html' %}
+    <div class="eyebrow">{{ p.eyebrow }}</div>
+    <h1>{{ p.h1 }}</h1>
+    <p class="lead">{{ p.lead }}</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ p.tg_q }}">{{ tg_icon }}{{ p.cta }}</a>
+      <a class="btn btn-line" href="tel:{{ c.phone1_href }}">{{ c.phone1 }}</a>
+    </div>
+  </div>
+</section>
+
+<section id="usloviya">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">{{ p.give_h }}</h2></div>
+    <div class="grid g3">
+      {%- for t, d in p.give %}
+      <article class="card dl-card"><h3>{{ t }}</h3><p>{{ d }}</p></article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="komu">
+  <div class="wrap">
+    <div class="grid g2">
+      <div>
+        <h2 class="h2">{{ p.who_h }}</h2>
+        <ul class="ticks">{% for x in p.who %}<li>{{ x }}</li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h2 class="h2">{{ p.steps_h }}</h2>
+        <ol class="steps pj-steps">{% for t in p.steps %}<li class="step"><h3>{{ t }}</h3></li>{% endfor %}</ol>
+        <p style="margin-top:22px"><a class="btn btn-ink" href="https://t.me/{{ c.tg }}?text={{ p.tg_q }}">{{ tg_icon }}{{ p.cta }}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% with faq_items=p.faq, faq_title=_('Частые вопросы'), faq_cls='' %}{% include '_faq.html' %}{% endwith %}
+{% include '_seealso.html' %}
+{% endblock %}

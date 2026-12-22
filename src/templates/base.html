@@ -105,6 +105,9 @@
           <li><a href="{{ url('arenda') }}">{{ _('Аренда диффузоров') }}</a></li>
           <li><a href="{{ url('dom') }}">{{ _('Для дома и авто') }}</a></li>
           <li><a href="{{ url('biznes') }}">{{ _('Аромамаркетинг для бизнеса') }}</a></li>
+          {%- if dealers %}
+          <li><a href="{{ url('dilery') }}">{{ dealers.crumb }}</a></li>
+          {%- endif %}
           {%- if has_stati %}
           <li><a href="{{ url('stati') }}">{{ _('Статьи') }}</a></li>
           {%- endif %}
