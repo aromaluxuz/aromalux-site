@@ -661,7 +661,7 @@ T_EXTRA = {
     'Ароматизация отелей': 'Mehmonxonalarni aromatlash',
     'Цены и пакеты': 'Narxlar va paketlar',
     'Подробнее для бизнеса': 'Biznes uchun batafsil',
-    'Статьи': 'Maqolalar', 'Коротко': 'Qisqacha', 'Читать': 'Oʻqish', 'Статьи AROMALUX': 'AROMALUX maqolalari',
+    'Статьи': 'Maqolalar', 'Коротко': 'Qisqacha', 'Читать': 'Oʻqish', 'Полезно знать': 'Bilish foydali', 'Читать статью': 'Maqolani oʻqish', 'Главная статья': 'Asosiy maqola', 'Статьи AROMALUX': 'AROMALUX maqolalari',
     '%d мин чтения': '%d daqiqa oʻqish',
 }
 

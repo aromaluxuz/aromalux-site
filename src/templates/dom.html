@@ -67,6 +67,8 @@
   </div>
 </section>
 
+{% include '_pinned.html' %}
+
 {% with faq_items=p.faq, faq_title=_('Частые вопросы') %}{% include '_faq.html' %}{% endwith %}
 {% include '_seealso.html' %}
 {% endblock %}

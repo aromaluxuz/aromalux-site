@@ -63,6 +63,7 @@ for _slug in P.IND_ORDER:
 if DL.ACTIVE:
     PAGES[('ru', 'dilery')] = ('/dileram/', 'dileram.html')
     PAGES[('uz', 'dilery')] = ('/uz/dileram/', 'uz-dileram.html')
+PINNED = next((a for a in ARTICLES if a.get('pin')), None)   # shown on the home, diffusers and articles pages
 PAGES[('ru', 'stati')] = ('/stati/', 'stati.html')
 PAGES[('uz', 'stati')] = ('/uz/stati/', 'uz-stati.html')
 for _a in ARTICLES:
@@ -167,7 +168,8 @@ def render_lang(env, lang, prod, css, js, fonts_css=''):
         css=Markup(css), js=Markup(js), fonts_css=Markup(fonts_css), site=C.SITE, founded=C.FOUNDED, year=datetime.date.today().year,
         ver=datetime.date.today().strftime('%Y%m%d'), font_preload='bx6ANxqUneKx06UkIXISn3F4Cl2I.woff2',
         price_from=C.PRICE_FROM, oil_from=C.OIL_FROM, switch_label=switch_label, proj_more=Bk.PROJECT['more'],
-        has_stati=bool(ARTICLES), dealers=DL.TEXT[lang] if DL.ACTIVE else None,
+        has_stati=bool(ARTICLES), pinned=dict(h1=PINNED[lang]['h1'], lead=PINNED[lang]['lead'], url=url('st-' + PINNED['slug']),
+                                              icons=[Markup(ART_ICONS[k]) for k in ('diffuser', 'reeds', 'spray')]) if PINNED else None, dealers=DL.TEXT[lang] if DL.ACTIVE else None,
         tg_kp=q(_('Здравствуйте! Мы юрлицо, хотим получить коммерческое предложение. Компания, объект и площадь: ')),
         tg_hello=q(_('Здравствуйте! Хочу подобрать аромат для бизнеса.')),
         tg_samples=q(_('Здравствуйте! Хочу получить пробники ароматов. Мой бизнес и площадь: ')),
@@ -414,6 +416,20 @@ def inline(text, url):
     return _LINK.sub(lambda m: '<a href="%s%s">%s</a>' % (url(m.group(2)), '#' + m.group(3) if m.group(3) else '', m.group(1)), s)
 
 
+def _icon(paths):
+    return ('<svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" '
+            'stroke-linecap="round" stroke-linejoin="round">%s</svg>' % paths)
+
+
+ART_ICONS = {   # 'cards' block of an article: the three ways to scent a room
+    'diffuser': _icon('<rect x="28" y="42" width="40" height="44" rx="9"/><path d="M42 42v-5h12v5M40 72h16"/><circle cx="48" cy="58" r="4"/>'
+                      '<path d="M48 30v-3M41 30l-2-4M55 30l2-4M48 19v.1M36 20v.1M60 20v.1M42 12v.1M54 12v.1M29 13v.1M67 13v.1M48 5v.1M35 5v.1M61 5v.1"/>'),
+    'reeds': _icon('<path d="M38 50h20v7l7 8v17a5 5 0 0 1-5 5H36a5 5 0 0 1-5-5V65l7-8zM31 71h34M43 50 28 12M47 50 43 9M51 50l8-40M54 50l16-34"/>'),
+    'spray': _icon('<path d="M36 40h26v41a5 5 0 0 1-5 5H41a5 5 0 0 1-5-5zM36 40c0-6 4-9 8-10h10c4 1 8 4 8 10M44 30V20h10v10M36 54h26M36 72h26"/>'
+                   '<path d="M36 24h-6M34 17l-7-4M34 31l-7 4M20 24h.1M18 10h.1M18 38h.1"/>'),
+}
+
+
 def article_html(body, url):
     h = []
     for kind, val in body:
@@ -430,7 +446,12 @@ def article_html(body, url):
             rows = ''.join('<tr><th scope="row">%s</th>%s</tr>' % (
                 inline(r[0], url), ''.join('<td data-label="%s">%s</td>' % (escape(val['cols'][i + 1]), inline(x, url))
                                            for i, x in enumerate(r[1:]))) for r in val['rows'])
-            h.append('<div class="tbl-wrap"><table class="tbl"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (head, rows))
+            h.append('<div class="tbl-wrap"><table class="tbl%s"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (' ' + val['cls'] if val.get('cls') else '', head, rows))
+        elif kind == 'steps':
+            h.append('<ol class="art-steps">%s</ol>' % ''.join('<li><b>%s</b>%s</li>' % (inline(t, url), inline(d, url)) for t, d in val))
+        elif kind == 'cards':
+            h.append('<div class="art-trio">%s</div>' % ''.join('<div class="art-way%s">%s<b>%s</b><p>%s</p></div>' % (
+                ' on' if i == 0 else '', ART_ICONS[ic], inline(t, url), inline(d, url)) for i, (ic, t, d) in enumerate(val)))
         else:
             raise ValueError('Неизвестный блок статьи: %s' % kind)
     return Markup('\n'.join(h))
@@ -438,7 +459,7 @@ def article_html(body, url):
 
 def words(a):
     txt = ' '.join([a['lead']] + a['short'] + [x if isinstance(x, str) else ' '.join(
-        x if isinstance(x, list) else [' '.join(r) for r in x['rows']]) for _k, x in a['body']] + [q_ + ' ' + a_ for q_, a_ in a['faq']])
+        [y if isinstance(y, str) else ' '.join(y) for y in x] if isinstance(x, list) else [' '.join(r) for r in x['rows']]) for _k, x in a['body']] + [q_ + ' ' + a_ for q_, a_ in a['faq']])
     return len(re.findall(r'\w+', txt))
 
 
@@ -469,7 +490,7 @@ def render_stati(env, lang, _, url, common, alts, nav_for, other):
         a.update(date=art['date'], date_h=date_h(art['date'], lang), html=article_html(a['body'], url), tg_q=q(a['tg']),
                  read_h=(_('%d мин чтения') % max(1, round(n / 170))), author=author['name'],
                  eyebrow=_('Статьи AROMALUX'))
-        items.append(dict(url=url(pid), h1=a['h1'], lead=a['lead'], date=art['date'], date_h=a['date_h'], read_h=a['read_h']))
+        items.append(dict(url=url(pid), h1=a['h1'], lead=a['lead'], date=art['date'], date_h=a['date_h'], read_h=a['read_h'], pin=art.get('pin')))
         crumbs = common['crumbs_for']((hub['crumb'], url('stati')), (a['crumb'], url(pid)))
         others = [x for x in ARTICLES if x is not art][:2]
         see_also = see(art['see']) + [(x[lang]['h1'], url('st-' + x['slug']), x[lang]['lead'][:110].rsplit(' ', 1)[0] + '…')

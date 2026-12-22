@@ -1,0 +1,16 @@
+{#- Pinned article (pin: True in src/stati/*.py). -#}
+{% if pinned %}
+<section class="pin-sec" id="statya">
+  <div class="wrap">
+    <a class="pin-card" href="{{ pinned.url }}">
+      <div>
+        <div class="eyebrow">{{ _('Полезно знать') }}</div>
+        <h2>{{ pinned.h1 }}</h2>
+        <p>{{ pinned.lead }}</p>
+        <span class="btn btn-gold">{{ _('Читать статью') }}</span>
+      </div>
+      <div class="pin-ways" aria-hidden="true">{% for i in pinned.icons %}<span{% if loop.first %} class="on"{% endif %}>{{ i }}</span>{% endfor %}</div>
+    </a>
+  </div>
+</section>
+{% endif %}
