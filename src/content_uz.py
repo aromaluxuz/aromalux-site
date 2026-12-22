@@ -180,7 +180,8 @@ T = {
     'Работаем с %s года': '%s-yildan beri ishlaymiz',
     'Диффузор AROMALUX в нише интерьера': 'Interyer tokchasidagi AROMALUX diffuzori',
     'до 1000 м²': '1000 m² gacha',
-    'один диффузор через вентиляцию': 'ventilyatsiya orqali bitta diffuzor',
+    'один диффузор через вентиляцию': 'ventilyatsiya orqali bitta diffuzor', 'до 250 м²': '250 m² gacha', 'диффузор Pro 200': 'Pro 200 diffuzori',
+    'Диффузор AROMALUX Pro 200 в нише интерьера': 'Interyer tokchasidagi AROMALUX Pro 200 diffuzori',
     # quiz
     'Подбор за 30 секунд': '30 soniyada tanlash',
     'Какой аромат и диффузор вам подойдут': 'Sizga qaysi aromat va diffuzor mos keladi',
