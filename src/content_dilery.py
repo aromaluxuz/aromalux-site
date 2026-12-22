@@ -14,7 +14,7 @@ TEXT = {
              'обучение, материалы для продаж и заявки из региона.',
         crumb='Дилерам', eyebrow='Сотрудничество',
         band_h='Приглашаем к сотрудничеству дилеров из Хорезма и Каракалпакстана',
-        band_p='Представляйте бренд AROMALUX в своём регионе: диффузоры и аромамасла для бизнеса и дома.',
+        band_p='Станьте представителем бренда AROMALUX в своём регионе.',
         band_cta='О сотрудничестве',
         h1='Приглашаем к сотрудничеству дилеров из Хорезма и Каракалпакстана',
         lead='Представляйте бренд AROMALUX в Ургенче, Хиве, Нукусе и других городах региона. Оставьте заявку, мы созвонимся '
@@ -51,7 +51,7 @@ TEXT = {
              'oʻqitish, sotuv materiallari va hududdan buyurtmalar.',
         crumb='Dilerlarga', eyebrow='Hamkorlik',
         band_h='Xorazm va Qoraqalpogʻistondan dilerlarni hamkorlikka taklif qilamiz',
-        band_p='Oʻz hududingizda AROMALUX brendi vakili boʻling: biznes va uy uchun diffuzorlar va aromamoylar.',
+        band_p='Oʻz hududingizda AROMALUX brendi vakili boʻling.',
         band_cta='Hamkorlik haqida',
         h1='Xorazm va Qoraqalpogʻistondan dilerlarni hamkorlikka taklif qilamiz',
         lead='Urganch, Xiva, Nukus va hududning boshqa shaharlarida AROMALUX brendi vakili boʻling. Ariza qoldiring, telefonda '
