@@ -361,7 +361,7 @@ def render_new(env, lang, K, Bk, _, url, common, packages, models, cases, case_l
         dl = dict(DL.TEXT[lang]); dl['tg_q'] = q(dl['tg'])
         cr = crumbs_for((dl['crumb'], url('dilery')))
         out['dilery'] = render('dilery.html', 'dilery', dl['title'], dl['desc'], cr, [faq_ld(dl['faq'], lang, page_url('dilery'))],
-                               p=dl, see_also=see('diffuzory', 'aromaty', 'biznes'))
+                               p=dl, see_also=see('aromaty', 'dom', 'biznes'))
     # home and car
     h = dict(P.DOM[lang]); h['tg_q'] = q(h['tg']); h['tg_car_q'] = q(h['tg_car']); h['tg_gift_q'] = q(h['tg_gift'])
     cr = crumbs_for((h['crumb'], url('dom')))
@@ -581,7 +581,7 @@ def llms():
              '- [Для дома и авто](%s/dlya-doma-i-avto/): Smart Slim, Smart 100, Pro 200, Pro Drive, ароматы для дома, подарки' % C.SITE,
              ] + ['- [%s](%s/biznes/%s/): зоны, ароматы, диффузоры и вопросы' % (P.IND['ru'][k]['h1'], C.SITE, k) for k in P.IND_ORDER] + [
              '- [Самарканд](%s/samarkand/): точка AROMALUX в Самарканде, адрес, часы, вопросы' % C.SITE,
-             ] + (['- [Дилерам](%s/dileram/): приглашаем дилеров в Хорезме и Каракалпакстане, условия и заявка' % C.SITE] if DL.ACTIVE else []) + [
+             ] + (['- [Дилерам](%s/dileram/): приглашаем к сотрудничеству дилеров из Хорезма и Каракалпакстана, заявка и собеседование' % C.SITE] if DL.ACTIVE else []) + [
              '- Oʻzbekcha: [bosh sahifa](%s/uz/), [biznes uchun](%s/uz/biznes/), [diffuzorlar](%s/uz/diffuzory/), [ijara](%s/uz/arenda/)' % ((C.SITE,) * 4),
              '', '## Диффузоры', '']
     lines += ['- %s: %s. %s' % (m['name'], m['area'], '; '.join(m['facts'])) for m in C.MODELS]
