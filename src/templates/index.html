@@ -24,6 +24,14 @@
   </div>
 </section>
 
+{% if dealers %}
+<aside class="dl-band" aria-label="{{ dealers.band_h }}">
+  <div class="wrap">
+    <div><h2>{{ dealers.band_h }}</h2><p>{{ dealers.band_p }}</p></div>
+    <a class="btn btn-ink" href="{{ url('dilery') }}">{{ dealers.band_cta }}</a>
+  </div>
+</aside>
+{% endif %}
 <section id="podbor" class="tint">
   <div class="wrap">
     <div class="head">
