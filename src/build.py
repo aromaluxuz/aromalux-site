@@ -29,6 +29,7 @@ import content_samarkand as S  # noqa: E402
 import content_dilery as DL  # noqa: E402
 import content_cases as V  # noqa: E402
 import content_pages as P  # noqa: E402
+import content_masla as OILS  # noqa: E402
 import latin  # noqa: E402
 import stati  # noqa: E402
 
@@ -275,11 +276,12 @@ def render_lang(env, lang, prod, css, js, fonts_css=''):
                                                 'url': C.SITE + PAGES[(lang, 'aromaty')][0] + '#' + a['slug'],
                                                 'offers': {'@type': 'AggregateOffer', 'priceCurrency': 'UZS',
                                                            'lowPrice': int(C.OIL_FROM.replace(' ', ''))}}}
-                                      for i, (g, a) in enumerate((g, a) for g in groups for a in g['items'])]}), crumbs_ld(cat_crumbs)]
+                                      for i, (g, a) in enumerate((g, a) for g in groups for a in g['items'])]}), crumbs_ld(cat_crumbs),
+              faq_ld(OILS.TEXT[lang]['faq'], lang, C.SITE + PAGES[(lang, 'aromaty')][0])]
     cat = env.get_template('aromaty.html').render(
         **common, fragment=False, title=cat_title if prod else 'Ароматы · черновик AROMALUX', current=url('aromaty'), nav=nav_for('aromaty'),
         description=cat_desc, canonical=C.SITE + PAGES[(lang, 'aromaty')][0], alts=alts('aromaty'),
-        switch_href=url('aromaty', other), jsonld=cat_ld, groups=groups, quiz_json='', crumbs=cat_crumbs, h1=P.AROMATY_H1[lang])
+        switch_href=url('aromaty', other), jsonld=cat_ld, groups=groups, quiz_json='', crumbs=cat_crumbs, h1=P.AROMATY_H1[lang], p=OILS.TEXT[lang])
     # Samarkand point
     st = dict(S.TEXT[lang]); st['tg_q'] = q(st['tg'])
     st['title'], st['desc'] = M['samarkand']

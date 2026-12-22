@@ -529,3 +529,10 @@ body.lb-open{overflow:hidden}
 @media (min-width:901px){.art-pin{grid-column:span 2}.art-pin h2{font-size:32px}}
 @media (max-width:760px){.pin-sec{padding:36px 0}.pin-card{grid-template-columns:1fr;padding:28px 22px}.pin-ways{order:-1;justify-content:flex-start}.pin-ways span{flex-basis:56px}.pin-ways .on{flex-basis:92px}}
 @media (max-width:600px){.art-trio,.art ol.art-steps{grid-template-columns:1fr}.art-way{display:grid;grid-template-columns:64px 1fr;column-gap:16px}.art-way svg{width:64px;height:64px;grid-row:1/3;margin:0}.art-way b{align-self:end}}
+#kak-vybrat .how h3{font:22px/1.3 var(--display);margin:0 0 10px}
+/* small number table that stays a table on phones (/aromaty/) */
+@media (max-width:760px){
+  .tbl-keep{display:table}.tbl-keep thead{display:table-header-group}.tbl-keep tbody{display:table-row-group}.tbl-keep tr{display:table-row}
+  .tbl-keep td{display:table-cell;padding:11px 8px 11px 0;border-bottom:1px solid var(--line)}
+  .tbl-keep th{letter-spacing:.04em;padding-right:8px}.tbl-keep tbody th{padding:11px 8px 11px 0;font-size:15px}
+}
