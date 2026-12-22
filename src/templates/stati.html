@@ -14,7 +14,7 @@
   <div class="wrap">
     <div class="grid g3">
       {%- for it in items %}
-      <a class="card ind art-card" href="{{ it.url }}"><div><p class="art-date"><time datetime="{{ it.date }}">{{ it.date_h }}</time> · {{ it.read_h }}</p><h2>{{ it.h1 }}</h2><p>{{ it.lead }}</p></div><span class="go">{{ _('Читать') }} →</span></a>
+      <a class="card ind art-card{% if it.pin %} art-pin{% endif %}" href="{{ it.url }}"><div><p class="art-date">{% if it.pin %}<b>{{ _('Главная статья') }}</b> · {% endif %}<time datetime="{{ it.date }}">{{ it.date_h }}</time> · {{ it.read_h }}</p><h2>{{ it.h1 }}</h2><p>{{ it.lead }}</p></div><span class="go">{{ _('Читать') }} →</span></a>
       {%- endfor %}
     </div>
   </div>

@@ -13,7 +13,7 @@ LANG_KEYS = ('title', 'desc', 'h1', 'lead', 'short', 'body', 'faq')
 
 
 def load():
-    """All published articles, newest first."""
+    """All published articles, newest first (pinned on top)."""
     out = []
     for fn in sorted(os.listdir(HERE)):
         if not fn.endswith('.py') or fn.startswith('_'):
@@ -33,7 +33,7 @@ def load():
     slugs = [a['slug'] for a in out]
     if len(slugs) != len(set(slugs)):
         raise ValueError('Повторяется slug статьи')
-    return sorted(out, key=lambda a: a['date'], reverse=True)
+    return sorted(out, key=lambda a: (bool(a.get('pin')), a['date']), reverse=True)   # pinned article first
 
 
 # Подпись под статьями. Когда владелец решит подписывать статьи своим именем и должностью, поменять здесь.

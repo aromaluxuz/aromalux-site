@@ -71,7 +71,7 @@ def _walk(x, key=None):
     return x
 
 
-_ATTRS = ('alt', 'title', 'aria-label', 'data-cap', 'data-name', 'data-lb-close', 'data-lb-prev', 'data-lb-next',
+_ATTRS = ('alt', 'title', 'data-label|aria-label', 'data-cap', 'data-name', 'data-lb-close', 'data-lb-prev', 'data-lb-next',
           'data-lb-title', 'placeholder')
 _ATTR_RE = re.compile(r'(\s(?:%s)=")([^"]*)(")' % '|'.join(map(re.escape, _ATTRS)))
 _META_RE = re.compile(r'(<meta\s+(?:name="description"|property="og:(?:title|description)")\s+content=")([^"]*)(")')
