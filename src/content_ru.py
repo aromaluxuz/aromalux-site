@@ -17,6 +17,11 @@ TRACKING = dict(
     CLARITY_ID='zr01d34mfs',
 )
 
+# IndexNow: after each upload the site tells Yandex, Bing and other IndexNow engines which pages changed
+# (src/indexnow.py, step in .github/workflows/build.yml). The key is public by design: the build puts it
+# at /<key>.txt so the engines can check it. Google does not use IndexNow (it reads sitemap.xml).
+INDEXNOW_KEY = '81fc9bb17f7aafa923f55ccf88ddc375'
+
 CONTACT = dict(
     phone1='+998 95 774 60 06', phone1_href='+998957746006',
     phone2='+998 94 661 02 02', phone2_href='+998946610202',

@@ -19,6 +19,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      # Сайт, который был на хостинге до этой загрузки: с ним сравниваем, какие страницы изменились (IndexNow)
+      - name: Прошлая версия сайта из ветки html
+        run: |
+          mkdir -p ../prev
+          if git fetch -q --depth=1 origin html; then git archive FETCH_HEAD | tar -x -C ../prev; else echo "Ветки html нет: отправим все страницы"; fi
       - name: Собрать dist/
         run: cd src && python build.py prod
 
@@ -60,6 +65,12 @@ jobs:
             **/.git*
             **/.git*/**
             README.md
+      # Сообщить Яндексу, Bing и другим поисковикам IndexNow о новых и изменённых страницах (Google берёт sitemap.xml).
+      # Только после загрузки на хостинг; ошибка здесь не ломает публикацию.
+      - name: IndexNow (Яндекс, Bing)
+        if: env.HAS_FTP == 'true'
+        continue-on-error: true
+        run: python src/indexnow.py ../prev dist
       - name: FTP не настроен
         if: env.HAS_FTP != 'true'
         run: echo "Секреты FTP не заданы, на хостинг ничего не загружено. Архив во вкладке Artifacts и в ветке html."
