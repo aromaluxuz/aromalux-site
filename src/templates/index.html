@@ -93,7 +93,7 @@
       <p class="lead">{{ _('Банки, отели, рестораны и кондитерские, учебные центры, клиники и магазины по всему Узбекистану.') }}</p>
     </div>
     {%- macro tile(k) -%}
-      <li{% if k.bg %} class="dk" style="background:{{ k.bg }}"{% endif %}>{% if k.mark %}<div class="mk"><img src="{{ asset('img/client-' ~ k.logo ~ '.webp') }}" alt=""><span>{{ k.name }}</span></div>{% elif k.logo %}<img src="{{ asset('img/client-' ~ k.logo ~ '.webp') }}" alt="{{ k.name }}">{% else %}<div class="wm"><b>{{ k.name }}</b>{% if k.kind %}<small>{{ k.kind }}</small>{% endif %}</div>{% endif %}</li>
+      <li{% if k.bg %} class="dk" style="background:{{ k.bg }}"{% endif %}>{% if k.mark %}<div class="mk"><img src="{{ asset('img/client-' ~ k.logo ~ '.webp') }}"{{ img_wh('client-' ~ k.logo ~ '.webp') }} alt="" loading="lazy" decoding="async"><span>{{ k.name }}</span></div>{% elif k.logo %}<img src="{{ asset('img/client-' ~ k.logo ~ '.webp') }}"{{ img_wh('client-' ~ k.logo ~ '.webp') }} alt="{{ k.name }}" loading="lazy" decoding="async">{% else %}<div class="wm"><b>{{ k.name }}</b>{% if k.kind %}<small>{{ k.kind }}</small>{% endif %}</div>{% endif %}</li>
     {%- endmacro %}
     <div class="marquee">
       <ul class="clients">{% for k in clients %}{{ tile(k) }}{% endfor %}</ul>
