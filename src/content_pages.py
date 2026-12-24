@@ -251,26 +251,32 @@ ARENDA = {
 # ---------- /dlya-doma-i-avto/ ----------
 DOM = {
     'ru': dict(
-        title='Аромадиффузор для дома и автомобиля | AROMALUX',
-        desc='Аромадиффузоры AROMALUX для квартиры и машины: Smart Slim, Smart 100, Pro 200 и Pro Drive. Масла от '
+        title='Ароматизатор для дома и машины в Ташкенте | AROMALUX',
+        desc='Ароматизаторы AROMALUX для дома и машины: Smart Slim, Smart 100, Pro 200 и Pro Drive. Масла от '
              '150 000 сум, подарочные наборы, доставка по Узбекистану.',
-        crumb='Для дома и авто', eyebrow='Для дома и авто', h1='Аромадиффузор для дома и автомобиля',
-        lead='Чтобы дома пахло, как в хорошем отеле или магазине. Для квартиры обычно хватает Smart 100, для небольшой '
+        crumb='Для дома и авто', eyebrow='Для дома и авто', h1='Ароматизатор для дома и машины',
+        lead='Аромадиффузор AROMALUX: автоматический ароматизатор, с которым дома пахнет, как в хорошем отеле. Для квартиры обычно хватает Smart 100, для небольшой '
              'комнаты есть Smart Slim, для машины Pro Drive. Масла AROMALUX в фирменных флаконах 100 и 200 г.',
-        home_h='Диффузоры для квартиры и дома', home_models=['smart-slim', 'smart-100', 'pro-200'],
+        home_h='Ароматизаторы для дома и квартиры', home_models=['smart-slim', 'smart-100', 'pro-200'],
         where_h='Где поставить диффузор дома',
         where=[('Прихожая', 'аромат встречает вас и гостей'), ('Гостиная и коридор', 'аромат расходится по квартире'),
                ('Не у кровати', 'и не рядом с местом, где спят дети'),
                ('Настройка', 'интенсивность и время работы настраиваются, у Smart Slim с телефона')],
         aromas_h='Ароматы для дома', home_aromas=['Dubai Chocolate', 'Vanilla Cake', 'Bakery', 'Miami', 'Green Bamboo', 'Vanilla Noir'],
-        car_h='Аромат для машины',
-        car='Pro Drive ставится в салон автомобиля и работает на маслах AROMALUX. Его берут для себя и в подарок. '
+        car_h='Ароматизатор для машины',
+        car='Диффузор Pro Drive ставится в салон автомобиля и работает на маслах AROMALUX. Его берут для себя и в подарок. '
             'Для машины подойдут Imperator Noir и U.Leather с запахом кожи и дерева, как в салоне новой машины.',
         car_models=['pro-drive'], car_aromas=['Imperator Noir', 'U.Leather'],
         gift_h='В подарок',
         gift='Подарочные наборы собираем под заказ: для близких, партнёров, сотрудников и к праздникам. Напишите, кому и '
              'к какому поводу, подберём аромат.',
         faq=[
+            ('Чем аромадиффузор отличается от обычного ароматизатора для дома?',
+             'Диффузор распыляет аромамасло сам, по графику, и интенсивность можно настроить. Палочки пахнут постоянно, а '
+             'спрей нужно распылять каждый раз вручную.'),
+            ('Какой ароматизатор выбрать для машины?',
+             'Для машины у нас есть диффузор Pro Drive. Он работает на маслах AROMALUX, поэтому аромат можно сменить: '
+             'например, Imperator Noir или U.Leather с запахом кожи и дерева.'),
             ('Какой диффузор выбрать для квартиры?',
              'Для квартиры обычно хватает Smart 100 на 50–100 м². Для небольшой комнаты есть Smart Slim на 30–40 м², им '
              'можно управлять с телефона и с пульта. В большой гостиной или в доме подойдёт Pro 200.'),
@@ -292,26 +298,32 @@ DOM = {
         tg_gift='Здравствуйте! Хочу подарочный набор AROMALUX. Кому и к какому поводу: ',
     ),
     'uz': dict(
-        title='Uy va avtomobil uchun aromadiffuzor | AROMALUX',
-        desc='Kvartira va mashina uchun AROMALUX aromadiffuzorlari: Smart Slim, Smart 100, Pro 200 va Pro Drive. Moylar '
+        title='Uy va mashina uchun aromatizator Toshkentda | AROMALUX',
+        desc='Uy va mashina uchun AROMALUX aromatizatorlari: Smart Slim, Smart 100, Pro 200 va Pro Drive. Moylar '
              '150 000 soʻmdan, sovgʻa toʻplamlari.',
-        crumb='Uy va avto uchun', eyebrow='Uy va avto uchun', h1='Uy va avtomobil uchun aromadiffuzor',
-        lead='Uyingizda yaxshi mehmonxona yoki doʻkondagidek yoqimli hid boʻlishi uchun. Kvartiraga odatda Smart 100 yetadi, '
+        crumb='Uy va avto uchun', eyebrow='Uy va avto uchun', h1='Uy va mashina uchun aromatizator',
+        lead='AROMALUX aromadiffuzori avtomatik aromatizator: u bilan uyingizda yaxshi mehmonxonadagidek yoqimli hid boʻladi. Kvartiraga odatda Smart 100 yetadi, '
              'kichik xona uchun Smart Slim, mashina uchun Pro Drive bor. AROMALUX moylari 100 va 200 g li brendli flakonlarda.',
-        home_h='Kvartira va uy uchun diffuzorlar', home_models=['smart-slim', 'smart-100', 'pro-200'],
+        home_h='Uy va kvartira uchun aromatizatorlar', home_models=['smart-slim', 'smart-100', 'pro-200'],
         where_h='Uyda diffuzorni qayerga qoʻyish kerak',
         where=[('Dahliz', 'aromat sizni va mehmonlarni kutib oladi'), ('Mehmonlar xonasi va yoʻlak', 'aromat kvartira boʻylab tarqaladi'),
                ('Karavot yonida emas', 'va bolalar uxlaydigan joy yonida ham emas'),
                ('Sozlash', 'intensivlik va ish vaqti sozlanadi, Smart Slim da telefondan')],
         aromas_h='Uy uchun aromatlar', home_aromas=['Dubai Chocolate', 'Vanilla Cake', 'Bakery', 'Miami', 'Green Bamboo', 'Vanilla Noir'],
-        car_h='Mashina uchun aromat',
-        car='Pro Drive avtomobil saloniga qoʻyiladi va AROMALUX moylarida ishlaydi. Uni oʻzi uchun ham, sovgʻaga ham olishadi. '
+        car_h='Mashina uchun aromatizator',
+        car='Pro Drive diffuzori avtomobil saloniga qoʻyiladi va AROMALUX moylarida ishlaydi. Uni oʻzi uchun ham, sovgʻaga ham olishadi. '
             'Mashina uchun Imperator Noir va yangi mashina salonidagidek charm va yogʻoch hidli U.Leather mos keladi.',
         car_models=['pro-drive'], car_aromas=['Imperator Noir', 'U.Leather'],
         gift_h='Sovgʻaga',
         gift='Sovgʻa toʻplamlarini buyurtma asosida yigʻamiz: yaqinlar, hamkorlar, xodimlar uchun va bayramlarga. Kimga va '
              'qaysi munosabat bilan ekanini yozing, aromat tanlab beramiz.',
         faq=[
+            ('Aromadiffuzor uy uchun oddiy aromatizatordan nimasi bilan farq qiladi?',
+             'Diffuzor aromamoyni jadval boʻyicha oʻzi purkaydi, intensivligini sozlash mumkin. Tayoqchalar doim hid taratadi, '
+             'spreyni esa har safar qoʻlda sepish kerak.'),
+            ('Mashina uchun qaysi aromatizatorni tanlash kerak?',
+             'Mashina uchun bizda Pro Drive diffuzori bor. U AROMALUX moylarida ishlaydi, shuning uchun aromatni almashtirish '
+             'mumkin: masalan, Imperator Noir yoki charm va yogʻoch hidli U.Leather.'),
             ('Kvartira uchun qaysi diffuzorni tanlash kerak?',
              'Kvartiraga odatda 50–100 m² uchun Smart 100 yetadi. Kichik xona uchun 30–40 m² ga Smart Slim bor, uni telefon '
              'va pult orqali boshqarish mumkin. Katta mehmonlar xonasi yoki hovli uyga Pro 200 mos keladi.'),
@@ -456,18 +468,21 @@ IND = {
                   'диффузоров и масло.')],
             clients=['Dr. Shirin Atakhan, стоматология'], review=43, objects=[]),
         'magaziny': dict(
-            title='Ароматизация магазина, супермаркета и ТРЦ | AROMALUX',
-            desc='Аромат в торговом зале через вентиляцию и «тематические» ароматы у отделов: пекарня, кофе, фрукты. Smart 500 '
+            title='Ароматизатор для магазина и ТРЦ в Ташкенте | AROMALUX',
+            desc='Ароматизаторы для магазина, супермаркета и ТРЦ: аромат через вентиляцию и отдельно у отделов. Smart 500 '
                  'до 1000 м², Pro 300, осмотр объекта.',
             h1='Ароматизация магазина, супермаркета и ТРЦ',
-            lead='В магазине приятный аромат поднимает настроение, и покупатели дольше ходят по залу. Большой зал '
+            lead='В магазине приятный аромат поднимает настроение, и покупатели дольше ходят по залу. Небольшому магазину хватает одного ароматизатора у входа. Большой зал '
                  'ароматизируем через вентиляцию Smart 500, у отделов ставим отдельные диффузоры с «тематическим» ароматом. '
                  'Для больших объектов сначала осматриваем помещение.',
             zones=[('Торговый зал и атриум', 'настроение и больше времени в магазине', ['Harmoniya', 'Miami'], 'Smart 500 через вентиляцию'),
                    ('Вход, фрукты и овощи', 'свежесть с первых шагов', ['Miami'], 'Pro 300'),
                    ('Пекарня и кофейный отдел', 'тематический аромат зовёт к отделу', ['Bakery', 'Café Nebe'], 'Smart 100 или Pro 200'),
                    ('Небольшой магазин', 'аромат у входа в торговый зал', [], 'Pro 200')],
-            faq=[('Как ароматизировать супермаркет или ТРЦ?',
+            faq=[('Какой ароматизатор поставить в небольшой магазин?',
+                  'Обычно хватает одного диффузора Pro 200 у входа в торговый зал, он рассчитан на площадь до 250 м². '
+                  'Интенсивность и время работы настраиваются под часы магазина.'),
+                 ('Как ароматизировать супермаркет или ТРЦ?',
                   'Большие залы ароматизируем через вентиляцию: Smart 500 подключается к системе HVAC и работает до 1000 м². '
                   'У отделов ставим отдельные диффузоры. Сначала осматриваем объект, затем подбираем диффузоры.'),
                  ('Можно ли поставить разные ароматы в разных отделах?',
@@ -601,18 +616,21 @@ IND = {
                   'hisoblab beramiz.')],
             clients=['Dr. Shirin Atakhan, stomatologiya'], review=43, objects=[]),
         'magaziny': dict(
-            title='Doʻkon va savdo markazini aromatlash | AROMALUX',
-            desc='Savdo zalida ventilyatsiya orqali aromat va boʻlimlar yonida «mavzuli» aromatlar: novvoyxona, qahva, mevalar. '
+            title='Doʻkon uchun aromatizator Toshkentda | AROMALUX',
+            desc='Doʻkon, supermarket va savdo markazi uchun aromatizatorlar: ventilyatsiya orqali va boʻlimlar yonida. '
                  '1000 m² gacha Smart 500, Pro 300, obyekt koʻrigi.',
             h1='Doʻkon, supermarket va savdo markazini aromatlash',
-            lead='Doʻkonda yoqimli aromat kayfiyatni koʻtaradi, xaridorlar zalda uzoqroq yuradi. Katta zalni ventilyatsiya orqali '
+            lead='Doʻkonda yoqimli aromat kayfiyatni koʻtaradi, xaridorlar zalda uzoqroq yuradi. Kichik doʻkonga kirishdagi bitta aromatizator yetadi. Katta zalni ventilyatsiya orqali '
                  'Smart 500 bilan aromatlaymiz, boʻlimlar yoniga «mavzuli» aromatli alohida diffuzorlar qoʻyamiz. Katta obyektlarda '
                  'avval xonani koʻramiz.',
             zones=[('Savdo zali va atrium', 'kayfiyat va doʻkonda koʻproq vaqt', ['Harmoniya', 'Miami'], 'ventilyatsiya orqali Smart 500'),
                    ('Kirish, mevalar va sabzavotlar', 'birinchi qadamdan yangilik', ['Miami'], 'Pro 300'),
                    ('Novvoyxona va qahva boʻlimi', 'mavzuli aromat boʻlimga chorlaydi', ['Bakery', 'Café Nebe'], 'Smart 100 yoki Pro 200'),
                    ('Kichik doʻkon', 'savdo zaliga kirishda aromat', [], 'Pro 200')],
-            faq=[('Supermarket yoki savdo markazini qanday aromatlash mumkin?',
+            faq=[('Kichik doʻkonga qaysi aromatizatorni qoʻyish kerak?',
+                  'Odatda savdo zaliga kirishda bitta Pro 200 diffuzori yetadi, u 250 m² gacha maydonga moʻljallangan. '
+                  'Intensivlik va ish vaqti doʻkon ish soatlariga qarab sozlanadi.'),
+                 ('Supermarket yoki savdo markazini qanday aromatlash mumkin?',
                   'Katta zallarni ventilyatsiya orqali aromatlaymiz: Smart 500 HVAC tizimiga ulanadi va 1000 m² gacha ishlaydi. '
                   'Boʻlimlar yoniga alohida diffuzorlar qoʻyamiz. Avval obyektni koʻramiz, keyin diffuzorlarni tanlaymiz.'),
                  ('Turli boʻlimlarda turli aromatlar qoʻysa boʻladimi?',
