@@ -663,6 +663,16 @@ T_EXTRA = {
     'Подробнее для бизнеса': 'Biznes uchun batafsil',
     'Статьи': 'Maqolalar', 'Коротко': 'Qisqacha', 'Читать': 'Oʻqish', 'Полезно знать': 'Bilish foydali', 'Читать статью': 'Maqolani oʻqish', 'Главная статья': 'Asosiy maqola', 'Статьи AROMALUX': 'AROMALUX maqolalari',
     '%d мин чтения': '%d daqiqa oʻqish',
+    # 404 page (24.12.2026)
+    'Страница не найдена | AROMALUX': 'Sahifa topilmadi | AROMALUX',
+    'Такой страницы на сайте AROMALUX нет. Посмотрите диффузоры, каталог ароматов или напишите нам в Telegram.':
+        'AROMALUX saytida bunday sahifa yoʻq. Diffuzorlarni, aromatlar katalogini koʻring yoki bizga Telegramda yozing.',
+    'Ошибка 404': 'Xato 404',
+    'Такой страницы нет': 'Bunday sahifa yoʻq',
+    'Возможно, в адресе опечатка или страница переехала. Вот главные разделы сайта, а подобрать аромат поможем в Telegram.':
+        'Manzilda xato boʻlishi yoki sahifa koʻchgan boʻlishi mumkin. Mana saytning asosiy boʻlimlari, aromat tanlashda esa Telegramda yordam beramiz.',
+    'На главную': 'Bosh sahifaga',
+    'Здравствуйте! Хочу подобрать аромат.': 'Assalomu alaykum! Aromat tanlamoqchiman.',
 }
 
 # Cards of related pages: page id -> (title, text).

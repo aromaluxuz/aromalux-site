@@ -1,0 +1,16 @@
+{#- Error page (24.12.2026): Apache serves it for unknown addresses via ErrorDocument, the 404 status stays. -#}
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    <div class="eyebrow">{{ _('Ошибка 404') }}</div>
+    <h1>{{ _('Такой страницы нет') }}</h1>
+    <p class="lead">{{ _('Возможно, в адресе опечатка или страница переехала. Вот главные разделы сайта, а подобрать аромат поможем в Telegram.') }}</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://t.me/{{ c.tg }}?text={{ tg_q }}">{{ tg_icon }}{{ _('Написать в Telegram') }}</a>
+      <a class="btn btn-line" href="{{ url('home') }}">{{ _('На главную') }}</a>
+    </div>
+  </div>
+</section>
+{% include '_seealso.html' %}
+{% endblock %}

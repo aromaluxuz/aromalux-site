@@ -64,6 +64,9 @@ for _slug in P.IND_ORDER:
 if DL.ACTIVE:
     PAGES[('ru', 'dilery')] = ('/dileram/', 'dileram.html')
     PAGES[('uz', 'dilery')] = ('/uz/dileram/', 'uz-dileram.html')
+# Error page: written to /404/ and /uz/404/ for Apache ErrorDocument. Not in PAGE_IDS, so not in sitemap.xml or llms.txt.
+PAGES[('ru', '404')] = ('/404/', '404.html')
+PAGES[('uz', '404')] = ('/uz/404/', 'uz-404.html')
 PINNED = next((a for a in ARTICLES if a.get('pin')), None)   # shown on the home, diffusers and articles pages
 PAGES[('ru', 'stati')] = ('/stati/', 'stati.html')
 PAGES[('uz', 'stati')] = ('/uz/stati/', 'uz-stati.html')
@@ -86,6 +89,29 @@ def model_id(token):
         if token.startswith(n):
             return MODEL_IDS[n]
     return None
+
+
+def webp_size(path):
+    """(width, height) of a .webp file from its header (VP8, VP8L or VP8X), or None. No Pillow needed."""
+    with open(path, 'rb') as f:
+        b = f.read(30)
+    if len(b) < 30 or b[:4] != b'RIFF' or b[8:12] != b'WEBP':
+        return None
+    kind = b[12:16]
+    if kind == b'VP8 ':
+        return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
+    if kind == b'VP8L':
+        v = int.from_bytes(b[21:25], 'little')
+        return (v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1
+    if kind == b'VP8X':
+        return int.from_bytes(b[24:27], 'little') + 1, int.from_bytes(b[27:30], 'little') + 1
+    return None
+
+
+def img_wh(name):
+    """width="…" height="…" for an image in static/img, so the browser knows its shape before it loads."""
+    wh = webp_size(os.path.join(HERE, 'static', 'img', name))
+    return Markup(' width="%d" height="%d"' % wh) if wh else Markup('')
 
 
 def ld(x):
@@ -168,7 +194,7 @@ def render_lang(env, lang, prod, css, js, fonts_css=''):
         prod=prod, lang=lang, _=_, c=C.CONTACT, trk=C.TRACKING, points=K.POINTS, url=url, asset=asset, tg_icon=Markup(TG_ICON),
         css=Markup(css), js=Markup(js), fonts_css=Markup(fonts_css), site=C.SITE, founded=C.FOUNDED, year=datetime.date.today().year,
         ver=datetime.date.today().strftime('%Y%m%d'), font_preload='bx6ANxqUneKx06UkIXISn3F4Cl2I.woff2',
-        price_from=C.PRICE_FROM, oil_from=C.OIL_FROM, switch_label=switch_label, proj_more=Bk.PROJECT['more'],
+        img_wh=img_wh, price_from=C.PRICE_FROM, oil_from=C.OIL_FROM, switch_label=switch_label, proj_more=Bk.PROJECT['more'],
         has_stati=bool(ARTICLES), pinned=dict(h1=PINNED[lang]['h1'], lead=PINNED[lang]['lead'], url=url('st-' + PINNED['slug']),
                                               icons=[Markup(ART_ICONS[k]) for k in ('diffuser', 'reeds', 'spray')]) if PINNED else None, dealers=DL.TEXT[lang] if DL.ACTIVE else None,
         tg_kp=q(_('Здравствуйте! Мы юрлицо, хотим получить коммерческое предложение. Компания, объект и площадь: ')),
@@ -374,6 +400,12 @@ def render_new(env, lang, K, Bk, _, url, common, packages, models, cases, case_l
                         home_models=[by_id[i] for i in h['home_models']], car_models=[by_id[i] for i in h['car_models']],
                         home_aromas=[aro[n] for n in h['home_aromas']], car_aromas=[aro[n] for n in h['car_aromas']],
                         see_also=see('diffuzory', 'aromaty', 'biznes'))
+    # error page: no canonical and no hreflang, noindex (the address it is shown at is not a real page)
+    out['404'] = env.get_template('404.html').render(
+        **common, fragment=False, title=_('Страница не найдена | AROMALUX'), noindex=True,
+        description=_('Такой страницы на сайте AROMALUX нет. Посмотрите диффузоры, каталог ароматов или напишите нам в Telegram.'),
+        current='', nav=nav_for('404'), canonical='', alts=[], switch_href=url('404', other), jsonld=[],
+        quiz_json='', tg_q=q(_('Здравствуйте! Хочу подобрать аромат.')), see_also=see('diffuzory', 'aromaty', 'biznes'))
     # industries
     objs = {k: (k, t, dd) for k, t, dd in K.OBJECTS}
     revs = {r_['post']: r_ for r_ in K.REVIEWS}
@@ -567,7 +599,7 @@ def build(mode, out):
         open(os.path.join(out, 'llms.txt'), 'w', encoding='utf-8').write(llms())
         open(os.path.join(out, C.INDEXNOW_KEY + '.txt'), 'w', encoding='utf-8').write(C.INDEXNOW_KEY)
         open(os.path.join(out, '.htaccess'), 'w').write(
-            'DirectoryIndex index.html\nAddDefaultCharset utf-8\nAddType image/webp .webp\nAddType font/woff2 .woff2\n'
+            'DirectoryIndex index.html\nErrorDocument 404 /404/index.html\nAddDefaultCharset utf-8\nAddType image/webp .webp\nAddType font/woff2 .woff2\n'
             '<IfModule mod_expires.c>\nExpiresActive On\nExpiresByType image/webp "access plus 1 month"\n'
             'ExpiresByType font/woff2 "access plus 1 year"\nExpiresByType text/css "access plus 1 week"\n'
             'ExpiresByType application/javascript "access plus 1 week"\n</IfModule>\n'
@@ -575,6 +607,8 @@ def build(mode, out):
             'RewriteEngine On\nRewriteCond %{QUERY_STRING} ^(shop(/|_id)|ctg/|f/|p=[0-9]+$)\nRewriteRule ^$ - [G,L]\n'
             'RewriteCond %{HTTP:X-Forwarded-Proto} =http\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n'
             'RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\nRewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]\n')
+        # Uzbek error page for addresses under /uz/ (only ErrorDocument here, so the root rewrite rules still apply)
+        open(os.path.join(out, 'uz', '.htaccess'), 'w').write('ErrorDocument 404 /uz/404/index.html\n')
     return out
 
 

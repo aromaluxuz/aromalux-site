@@ -40,6 +40,8 @@ def pages(root):
             continue
         rel = os.path.relpath(d, root).replace(os.sep, '/')
         path = '/' if rel == '.' else '/' + rel.strip('/') + '/'
+        if path.endswith('/404/'):   # error page, not a real address
+            continue
         html = open(os.path.join(d, 'index.html'), encoding='utf-8', errors='replace').read()
         for rx in NOISE:
             html = rx.sub('', html)
