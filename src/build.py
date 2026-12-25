@@ -270,13 +270,11 @@ def render_lang(env, lang, prod, css, js, fonts_css=''):
     cat_crumbs = crumbs_for((_('Каталог ароматов'), url('aromaty')))
     cat_ld = [ld({'@context': 'https://schema.org', '@type': 'ItemList', 'name': _('Каталог ароматов'), 'inLanguage': lang,
                   'url': C.SITE + PAGES[(lang, 'aromaty')][0],
-                  'itemListElement': [{'@type': 'ListItem', 'position': i + 1,
-                                       'item': {'@type': 'Product', 'name': 'AROMALUX ' + a['name'], 'description': a['text'],
-                                                'brand': {'@type': 'Brand', 'name': 'AROMALUX'}, 'category': g['name'],
-                                                'url': C.SITE + PAGES[(lang, 'aromaty')][0] + '#' + a['slug'],
-                                                'offers': {'@type': 'AggregateOffer', 'priceCurrency': 'UZS',
-                                                           'lowPrice': int(C.OIL_FROM.replace(' ', ''))}}}
-                                      for i, (g, a) in enumerate((g, a) for g in groups for a in g['items'])]}), crumbs_ld(cat_crumbs),
+                  # Plain list, no Product: Google shows product rich results only on single-product pages,
+                  # and AggregateOffer without highPrice/offerCount gave 4 warnings in Search Console (22.12.2026).
+                  'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': 'AROMALUX ' + a['name'],
+                                       'url': C.SITE + PAGES[(lang, 'aromaty')][0] + '#' + a['slug']}
+                                      for i, a in enumerate(a for g in groups for a in g['items'])]}), crumbs_ld(cat_crumbs),
               faq_ld(OILS.TEXT[lang]['faq'], lang, C.SITE + PAGES[(lang, 'aromaty')][0])]
     cat = env.get_template('aromaty.html').render(
         **common, fragment=False, title=cat_title if prod else 'Ароматы · черновик AROMALUX', current=url('aromaty'), nav=nav_for('aromaty'),
