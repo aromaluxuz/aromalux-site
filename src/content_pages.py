@@ -155,7 +155,7 @@ DIFFUZORY = {
     ),
 }
 
-# ---------- /arenda/ (owner 20.11.2026: rental for commercial objects and chains, price individually, no rental prices) ----------
+# ---------- /arenda/ (owner 20.11.2026: rental for commercial objects and chains, price individually; 25.12.2026: from 450 000 sum per month per point) ----------
 ARENDA = {
     'ru': dict(
         title='Аренда аромадиффузора для бизнеса в Ташкенте | AROMALUX',
@@ -184,6 +184,7 @@ ARENDA = {
         test='Хотите проверить диффузор у себя на объекте? Напишите нам: подберём вариант под ваш проект.',
         faq=[
             ('Сколько стоит аренда аромадиффузора?',
+             'Аренда от 450 000 сум в месяц за одну точку. '
              'Цену аренды считаем для каждого объекта: она зависит от площади, количества диффузоров, масла и срока. '
              'Вместе с арендой пришлём расчёт покупки, чтобы вы сравнили.'),
             ('Что выгоднее: купить или арендовать?',
@@ -228,6 +229,7 @@ ARENDA = {
         test='Diffuzorni oʻz obyektingizda sinab koʻrmoqchimisiz? Bizga yozing: loyihangizga mos variantni tanlaymiz.',
         faq=[
             ('Aromadiffuzor ijarasi qancha turadi?',
+             'Ijara bitta nuqta uchun oyiga 450 000 soʻmdan. '
              'Ijara narxini har bir obyekt uchun hisoblaymiz: u maydon, diffuzorlar soni, moy va muddatga bogʻliq. '
              'Solishtirishingiz uchun ijara bilan birga sotib olish hisob-kitobini ham yuboramiz.'),
             ('Qaysi biri foydaliroq: sotib olishmi yoki ijarami?',
