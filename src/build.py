@@ -95,34 +95,34 @@ def ld(x):
 def jsonld_home(K, lang):
     home = C.SITE + PAGES[(lang, 'home')][0]
     out = []
-    if lang == 'ru':
+    # Компания и точки: на обеих главных одинаковые (@id общий), чтобы /uz/ тоже связывалась с ними
+    out.append({
+        '@context': 'https://schema.org', '@type': 'Organization', '@id': C.SITE + '/#org',
+        'name': 'AROMALUX', 'alternateName': ['Арома Люкс', 'Aroma Lux', 'Аромалюкс'],
+        'legalName': 'ООО «MULTI SPRAY PRODUCTION»', 'url': C.SITE + '/',
+        'logo': C.SITE + '/assets/img/favicon-192.png', 'foundingDate': str(C.FOUNDED),
+        'email': C.CONTACT['email'], 'telephone': C.CONTACT['phone1_href'], 'taxID': '306217870',
+        'sameAs': ['https://t.me/' + C.CONTACT['tg'], 'https://t.me/' + C.CONTACT['tg_channel'],
+                   'https://instagram.com/' + C.CONTACT['ig']],
+        'description': 'Ароматизация помещений для бизнеса в Узбекистане: диффузоры и масла AROMALUX, подбор аромата и установка.',
+        'areaServed': {'@type': 'Country', 'name': 'Узбекистан'},
+    })
+    days = {'Mo': 'Monday', 'Tu': 'Tuesday', 'We': 'Wednesday', 'Th': 'Thursday', 'Fr': 'Friday', 'Sa': 'Saturday', 'Su': 'Sunday'}
+    order = list(days)
+    for p in C.POINTS:
+        d0, d1, o, c = p['spec'][0]
         out.append({
-            '@context': 'https://schema.org', '@type': 'Organization', '@id': C.SITE + '/#org',
-            'name': 'AROMALUX', 'alternateName': ['Арома Люкс', 'Aroma Lux', 'Аромалюкс'],
-            'legalName': 'ООО «MULTI SPRAY PRODUCTION»', 'url': C.SITE + '/',
-            'logo': C.SITE + '/assets/img/favicon-192.png', 'foundingDate': str(C.FOUNDED),
-            'email': C.CONTACT['email'], 'telephone': C.CONTACT['phone1_href'], 'taxID': '306217870',
-            'sameAs': ['https://t.me/' + C.CONTACT['tg'], 'https://t.me/' + C.CONTACT['tg_channel'],
-                       'https://instagram.com/' + C.CONTACT['ig']],
-            'description': 'Ароматизация помещений для бизнеса в Узбекистане: диффузоры и масла AROMALUX, подбор аромата и установка.',
-            'areaServed': {'@type': 'Country', 'name': 'Узбекистан'},
+            '@context': 'https://schema.org', '@type': 'Store', '@id': C.SITE + '/#' + p['id'],
+            'name': 'AROMALUX ' + p['city'], 'parentOrganization': {'@id': C.SITE + '/#org'},
+            'url': C.SITE + '/', 'telephone': p['phone'], 'image': C.SITE + '/assets/img/og-aromalux.jpg',
+            'priceRange': 'от 550 000 сум',
+            'address': {'@type': 'PostalAddress', 'streetAddress': p['street'] + ' (' + p['note'] + ')',
+                        'addressLocality': p['locality'], 'addressRegion': p['region'], 'addressCountry': 'UZ'},
+            'geo': {'@type': 'GeoCoordinates', 'latitude': p['lat'], 'longitude': p['lon']},
+            'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification',
+                                           'dayOfWeek': [days[x] for x in order[order.index(d0):order.index(d1) + 1]],
+                                           'opens': o, 'closes': c}],
         })
-        days = {'Mo': 'Monday', 'Tu': 'Tuesday', 'We': 'Wednesday', 'Th': 'Thursday', 'Fr': 'Friday', 'Sa': 'Saturday', 'Su': 'Sunday'}
-        order = list(days)
-        for p in C.POINTS:
-            d0, d1, o, c = p['spec'][0]
-            out.append({
-                '@context': 'https://schema.org', '@type': 'Store', '@id': C.SITE + '/#' + p['id'],
-                'name': 'AROMALUX ' + p['city'], 'parentOrganization': {'@id': C.SITE + '/#org'},
-                'url': C.SITE + '/', 'telephone': p['phone'], 'image': C.SITE + '/assets/img/og-aromalux.jpg',
-                'priceRange': 'от 550 000 сум',
-                'address': {'@type': 'PostalAddress', 'streetAddress': p['street'] + ' (' + p['note'] + ')',
-                            'addressLocality': p['locality'], 'addressRegion': p['region'], 'addressCountry': 'UZ'},
-                'geo': {'@type': 'GeoCoordinates', 'latitude': p['lat'], 'longitude': p['lon']},
-                'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification',
-                                               'dayOfWeek': [days[x] for x in order[order.index(d0):order.index(d1) + 1]],
-                                               'opens': o, 'closes': c}],
-            })
     out.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': lang, 'url': home,
                 'mainEntity': [{'@type': 'Question', 'name': a, 'acceptedAnswer': {'@type': 'Answer', 'text': b}} for a, b in K.FAQ]})
     return [ld(x) for x in out]
@@ -570,9 +570,17 @@ def build(mode, out):
             'ExpiresByType font/woff2 "access plus 1 year"\nExpiresByType text/css "access plus 1 week"\n'
             'ExpiresByType application/javascript "access plus 1 week"\n</IfModule>\n'
             # Мусорные адреса от старого сайта (/?shop/products/123, /?ctg/…, /?p=41): отвечаем 410, чтобы поисковики их забыли
-            'RewriteEngine On\nRewriteCond %{QUERY_STRING} ^(shop(/|_id)|ctg/|f/|p=[0-9]+$)\nRewriteRule ^$ - [G,L]\n'
+            'RewriteEngine On\nRewriteCond %{QUERY_STRING} ^(shop(/|_id)|ctg/|f/|etc/|p=[0-9]+$)\nRewriteRule ^$ - [G,L]\n'
             'RewriteCond %{HTTP:X-Forwarded-Proto} =http\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n'
-            'RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\nRewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]\n')
+            'RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\nRewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]\n'
+            # Страницы старого сайта, которые ещё есть в поиске
+            'RewriteRule ^uz/iforlar/?$ {SITE}/uz/aromaty/ [L,R=301]\n'
+            'RewriteRule ^uz/qahvaxona-va-restoranlar/?$ {SITE}/uz/biznes/kafe/ [L,R=301]\n'
+            # Адрес без слэша в конце: сразу на https (иначе Apache за nginx отправляет на http://)
+            'RewriteCond %{REQUEST_FILENAME} -d\nRewriteRule ^(.+[^/])$ {SITE}/$1/ [L,R=301]\n'
+            '<IfModule mod_headers.c>\nHeader always set Strict-Transport-Security "max-age=31536000"\n'
+            'Header always set X-Content-Type-Options "nosniff"\n'
+            'Header always set Referrer-Policy "strict-origin-when-cross-origin"\n</IfModule>\n'.replace('{SITE}', C.SITE))
     return out
 
 

@@ -536,3 +536,11 @@ body.lb-open{overflow:hidden}
   .tbl-keep td{display:table-cell;padding:11px 8px 11px 0;border-bottom:1px solid var(--line)}
   .tbl-keep th{letter-spacing:.04em;padding-right:8px}.tbl-keep tbody th{padding:11px 8px 11px 0;font-size:15px}
 }
+/* Узкие телефоны (до 389px): логотип сжимается, кнопка меню не выходит за край */
+@media (max-width:389px){
+  .hdr .wrap{gap:8px}
+  .hdr .logo{gap:6px;flex:0 1 auto;min-width:0}
+  .hdr .logo img:not(.drop){height:auto;width:auto;max-width:100%;min-width:0;flex:0 1 auto}
+  .hdr .lang-sw{padding:6px 9px;letter-spacing:.02em;flex:none}
+  .hdr .burger{margin-left:0;flex:none}
+}
