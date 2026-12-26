@@ -5,7 +5,7 @@ TEXT = {
     'ru': dict(
         title='Ароматизация помещений в Самарканде: диффузоры и аромамасла | AROMALUX',
         desc='AROMALUX в Самарканде: ул. Рудаки, 103 (магазин Fosfor, 2-й этаж), ежедневно 9:00–22:00. '
-             'Диффузоры от 550 000 сум, масла от 150 000 сум за 100 г, до 5 пробников бесплатно, установка на месте.',
+             'Диффузоры от 550 000 сум, масла от 150 000 сум за 100 г, до 5 пробников по 1 г бесплатно, установка на месте.',
         h1='Ароматизация помещений в Самарканде',
         lead='Наша точка в Самарканде работает каждый день. Здесь можно понюхать все ароматы, посмотреть диффузоры в работе '
              'и забрать пробники для своего отеля, кафе, салона или офиса.',
@@ -15,7 +15,7 @@ TEXT = {
         what_h='Что можно сделать в точке',
         what=[('Понюхать ароматы', 'Все ароматы AROMALUX на пробу: свежие, цветочные, древесные, восточные и десертные.'),
               ('Посмотреть диффузоры', 'Модели для помещений от 50 до 1000 м² и для подключения к вентиляции.'),
-              ('Взять пробники', 'Дадим до 5 пробников, чтобы проверить аромат у себя в зале.'),
+              ('Взять пробники', 'Дадим до 5 пробников по 1 г, чтобы проверить аромат у себя в зале.'),
               ('Заказать установку', 'Приедем на объект в Самарканде, подберём модель и настроим график работы.')],
         faq_h='Вопросы о Самарканде',
         faq=[('Вы приезжаете на объект в Самарканде?', 'Да. Привезём диффузор, установим и настроим интенсивность и график работы.'),
@@ -29,17 +29,17 @@ TEXT = {
     'uz': dict(
         title='Samarqandda xonalarni aromatlashtirish: diffuzorlar va aromamoylar | AROMALUX',
         desc='Samarqanddagi AROMALUX: Rudakiy koʻchasi, 103 (Fosfor doʻkoni, 2-qavat), har kuni 9:00–22:00. '
-             'Diffuzorlar 550 000 soʻmdan, moylar 100 g uchun 150 000 soʻmdan, 5 tagacha bepul namuna, joyida oʻrnatish.',
+             'Diffuzorlar 550 000 soʻmdan, moylar 100 g uchun 150 000 soʻmdan, 5 tagacha 1 g li bepul namuna, joyida oʻrnatish.',
         h1='Samarqandda xonalarni aromatlashtirish',
         lead='Samarqanddagi nuqtamiz har kuni ishlaydi. Bu yerda barcha aromatlarni hidlab koʻrish, diffuzorlarni ishlayotgan holda koʻrish '
              'va mehmonxona, kafe, salon yoki ofisingiz uchun namunalar olish mumkin.',
         facts=[('Manzil', 'Rudakiy koʻchasi, 103, Fosfor doʻkoni, 2-qavat'), ('Ish vaqti', 'har kuni 9:00–22:00'),
                ('Diffuzorlar', '550 000 soʻmdan, 12 oy kafolat'), ('Moylar', '100 g uchun 150 000 soʻmdan'),
-               ('Namunalar', '5 tagacha bepul')],
+               ('Namunalar', '5 tagacha bepul, har biri 1 g')],
         what_h='Nuqtada nima qilish mumkin',
         what=[('Aromatlarni hidlab koʻrish', 'AROMALUX ning barcha aromatlari: yangi, gulli, yogʻochli, sharqona va desertli.'),
               ('Diffuzorlarni koʻrish', '50 dan 1000 m² gacha boʻlgan xonalar va ventilyatsiyaga ulash uchun modellar.'),
-              ('Namunalar olish', 'Aromatni oʻz zalingizda sinab koʻrish uchun 5 tagacha namuna beramiz.'),
+              ('Namunalar olish', 'Aromatni oʻz zalingizda sinab koʻrish uchun 5 tagacha 1 g li namuna beramiz.'),
               ('Oʻrnatishga buyurtma berish', 'Samarqanddagi obyektga boramiz, model tanlaymiz va ish jadvalini sozlaymiz.')],
         faq_h='Samarqand boʻyicha savollar',
         faq=[('Samarqanddagi obyektga kelasizmi?', 'Ha. Diffuzorni olib kelamiz, oʻrnatamiz, intensivlik va ish jadvalini sozlaymiz.'),

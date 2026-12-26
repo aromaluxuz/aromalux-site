@@ -11,7 +11,7 @@ META = {
     'ru': dict(
         home=('Ароматизация помещений в Ташкенте: диффузоры | AROMALUX',
               'Ароматизация помещений для бизнеса и дома: диффузоры AROMALUX от 550 000 сум, подбор аромата, '
-              'до 5 пробников бесплатно, гарантия 12 месяцев.'),
+              'до 5 пробников по 1 г бесплатно, гарантия 12 месяцев.'),
         biznes=('Аромамаркетинг для бизнеса: ароматы по отраслям | AROMALUX',
                 'Какие ароматы используют отели, кафе, салоны, офисы, клиники и магазины, что это даёт по данным '
                 'исследований и какой диффузор AROMALUX выбрать.'),
@@ -369,7 +369,7 @@ IND = {
                   'перестараться, поэтому сначала осматриваем объект, а интенсивность настраиваем на месте.'),
                  ('Какой аромат выбрать для лобби?',
                   'В мировой практике отели выбирают белый чай, бергамот, белые цветы, сандал и мускус. У нас это White Tea, '
-                  'Harmoniya, Pleasant Amber и A.Wood. Дадим до 5 пробников, чтобы вы оценили их в лобби.'),
+                  'Harmoniya, Pleasant Amber и A.Wood. Дадим до 5 пробников по 1 г, чтобы вы оценили их в лобби.'),
                  ('Можно ли сделать свой аромат для отеля?',
                   'Да, эксклюзивный аромат рассматриваем по индивидуальному заказу. Есть образец, который вам нравится? '
                   'Передайте его нам: если такой аромат у нас есть, сразу предоставим, если нет, закажем пробники под ваш проект.'),
@@ -380,7 +380,7 @@ IND = {
         'kafe': dict(
             title='Ароматизация кафе и ресторанов в Ташкенте | AROMALUX',
             desc='Аромат кофе и выпечки у входа и витрины, лёгкий аромат в зале. Диффузоры Smart 100 и Pro 200 от 550 000 '
-                 'сум, до 5 пробников бесплатно, установка.',
+                 'сум, до 5 пробников по 1 г бесплатно, установка.',
             h1='Ароматизация кафе и ресторанов',
             lead='В кафе аромат работает у входа, витрины и кассы: кофе, ваниль и выпечка будят аппетит и зовут зайти. В зале '
                  'нужен лёгкий аромат, чтобы не спорить с блюдами. Для кафе до 100 м² хватает Smart 100, для зала побольше Pro 200.',
@@ -415,7 +415,7 @@ IND = {
                   'Сначала проветрите, чтобы основной запах ушёл, а остаток уже мягко перекроет аромат.'),
                  ('Какой аромат выбрать для салона красоты?',
                   'В мировой практике салоны выбирают лаванду, нероли, жасмин, белый чай и лёгкий цитрус. У нас это Harmoniya, '
-                  'White Tea и Green Bamboo для спа. Дадим до 5 пробников бесплатно.'),
+                  'White Tea и Green Bamboo для спа. Дадим до 5 пробников по 1 г бесплатно.'),
                  ('Можно ли включать аромат вместе с музыкой?',
                   'Можно, но без перегрузки: спокойный аромат со спокойной музыкой. Громкая музыка вместе с сильным ароматом '
                   'утомляет, а не радует.'),
@@ -515,7 +515,7 @@ IND = {
                   'yuborish oson, shuning uchun avval obyektni koʻramiz, intensivlikni esa joyida sozlaymiz.'),
                  ('Lobbi uchun qaysi aromatni tanlash kerak?',
                   'Jahon amaliyotida mehmonxonalar oq choy, bergamot, oq gullar, sandal va mushkni tanlaydi. Bizda bular White Tea, '
-                  'Harmoniya, Pleasant Amber va A.Wood. Lobbida baholab koʻrishingiz uchun 5 tagacha namuna beramiz.'),
+                  'Harmoniya, Pleasant Amber va A.Wood. Lobbida baholab koʻrishingiz uchun 5 tagacha 1 g li namuna beramiz.'),
                  ('Mehmonxona uchun oʻz aromatini yaratish mumkinmi?',
                   'Ha, eksklyuziv aromatni individual buyurtma asosida koʻrib chiqamiz. Sizga yoqqan namuna bormi? Bizga bering: '
                   'bunday aromat bizda boʻlsa, darhol taqdim etamiz, boʻlmasa, loyihangiz uchun namunalar buyurtma qilamiz.'),
@@ -526,7 +526,7 @@ IND = {
         'kafe': dict(
             title='Kafe va restoranlarni aromatlash Toshkentda | AROMALUX',
             desc='Kirish va vitrina yonida qahva va pishiriq aromati, zalda yengil aromat. Smart 100 va Pro 200 diffuzorlari '
-                 '550 000 soʻmdan, 5 tagacha bepul namuna, oʻrnatish.',
+                 '550 000 soʻmdan, 5 tagacha 1 g li bepul namuna, oʻrnatish.',
             h1='Kafe va restoranlarni aromatlash',
             lead='Kafeda aromat kirish, vitrina va kassa yonida ishlaydi: qahva, vanil va pishiriq ishtahani uygʻotadi va ichkariga '
                  'chorlaydi. Zalda taomlar bilan bahslashmasligi uchun yengil aromat kerak. 100 m² gacha kafega Smart 100, '
@@ -562,7 +562,7 @@ IND = {
                   'Avval asosiy hid ketishi uchun shamollating, qolganini aromat yumshoq bosadi.'),
                  ('Goʻzallik saloni uchun qaysi aromatni tanlash kerak?',
                   'Jahon amaliyotida salonlar lavanda, neroli, yasmin, oq choy va yengil sitrusni tanlaydi. Bizda bular Harmoniya, '
-                  'White Tea va spa uchun Green Bamboo. 5 tagacha namunani bepul beramiz.'),
+                  'White Tea va spa uchun Green Bamboo. 5 tagacha 1 g li namunani bepul beramiz.'),
                  ('Aromatni musiqa bilan birga yoqsa boʻladimi?',
                   'Boʻladi, lekin haddan oshirmasdan: xotirjam musiqa bilan xotirjam aromat. Baland musiqa va kuchli aromat birga '
                   'quvontirmaydi, charchatadi.'),
@@ -675,8 +675,8 @@ T_EXTRA = {
     'Подходят для': 'Qayerga mos', 'Ароматы по отраслям': 'Sohalar boʻyicha aromatlar',
     'Какие ароматы и диффузоры ставить в отеле, кафе, салоне, офисе, клинике или магазине.':
         'Mehmonxona, kafe, salon, ofis, klinika yoki doʻkonga qaysi aromat va diffuzorlarni qoʻyish kerak.',
-    'Масла для автоматических диффузоров, без воды и спирта. От %s сум за 100 г, на 100 м² уходит примерно 50–100 г в месяц. Дадим до 5 пробников бесплатно.':
-        'Avtomatik diffuzorlar uchun moylar, suv va spirtsiz. 100 g uchun %s soʻmdan, 100 m² ga oyiga taxminan 50–100 g ketadi. 5 tagacha namunani bepul beramiz.',
+    'Масла для автоматических диффузоров, без воды и спирта. От %s сум за 100 г, на 100 м² уходит примерно 50–100 г в месяц. Дадим до 5 пробников по 1 г бесплатно.':
+        'Avtomatik diffuzorlar uchun moylar, suv va spirtsiz. 100 g uchun %s soʻmdan, 100 m² ga oyiga taxminan 50–100 g ketadi. 5 tagacha 1 g li namunani bepul beramiz.',
     'Для чего': 'Nima uchun', 'Позвонить': 'Qoʻngʻiroq qilish', 'Написать в Telegram': 'Telegramga yozish',
     'Ароматизация отелей': 'Mehmonxonalarni aromatlash',
     'Цены и пакеты': 'Narxlar va paketlar',

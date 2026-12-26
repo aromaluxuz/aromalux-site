@@ -28,7 +28,7 @@ ARTICLE = {
             'Для бизнеса подходит диффузор холодной диффузии: масло распыляется без воды и нагрева, '
             'интенсивность и график работы настраиваются.',
             'Масла уходит в среднем 50–100 г в месяц на 100 м².',
-            'Перед покупкой проверьте аромат по пробникам: до 5 бесплатно.',
+            'Перед покупкой проверьте аромат по пробникам: до 5 бесплатно, по 1 г.',
         ],
         body=[
             ('h2', 'Шаг 1. Посчитайте площадь, которую нужно ароматизировать'),
@@ -83,7 +83,7 @@ ARTICLE = {
                 'Попытка перебить ароматом сильный запах краски. Сначала проветрите, а остаток мягко перекроет аромат.',
                 'Выбор аромата по описанию. Запах лучше проверить у себя в помещении по пробникам.',
             ]),
-            ('tip', 'Напишите нам в Telegram площадь и тип помещения: подберём модель и аромат, дадим до 5 пробников бесплатно. '
+            ('tip', 'Напишите нам в Telegram площадь и тип помещения: подберём модель и аромат, дадим до 5 пробников по 1 г бесплатно. '
                     'По Ташкенту доставляем через Яндекс, в регионы Узбекистана через BTS.'),
         ],
         faq=[
@@ -120,7 +120,7 @@ ARTICLE = {
             'Biznes uchun sovuq diffuziya diffuzori mos: moy suvsiz va qizdirilmasdan purkaladi, '
             'intensivlik va ish jadvali sozlanadi.',
             '100 m² ga oyiga oʻrtacha 50–100 g moy ketadi.',
-            'Sotib olishdan oldin aromatni namunalar bilan tekshiring: 5 tagacha bepul.',
+            'Sotib olishdan oldin aromatni namunalar bilan tekshiring: 5 tagacha bepul, har biri 1 g.',
         ],
         body=[
             ('h2', '1-qadam. Aromatlash kerak boʻlgan maydonni hisoblang'),
@@ -176,7 +176,7 @@ ARTICLE = {
                 'Kuchli boʻyoq hidini aromat bilan bosishga urinish. Avval shamollating, qolgan hidni aromat yumshoq yopadi.',
                 'Aromatni taʼrifiga qarab tanlash. Hidni oʻz xonangizda namunalar bilan tekshirgan maʼqul.',
             ]),
-            ('tip', 'Telegramda xona maydoni va turini yozing: model va aromatni tanlaymiz, 5 tagacha namunani bepul beramiz. '
+            ('tip', 'Telegramda xona maydoni va turini yozing: model va aromatni tanlaymiz, 5 tagacha 1 g li namunani bepul beramiz. '
                     'Toshkent boʻylab Yandex orqali, Oʻzbekiston viloyatlariga BTS orqali yetkazamiz.'),
         ],
         faq=[

@@ -106,7 +106,7 @@ ARTICLE = {
                 'Модель подбирают [по площади](st-kak-vybrat-aromadiffuzor).',
             ]),
             ('tip', 'Не уверены, какой аромат подойдёт? Напишите нам в Telegram площадь и тип помещения. '
-                    'Подберём модель и дадим до 5 пробников бесплатно.'),
+                    'Подберём модель и дадим до 5 пробников по 1 г бесплатно.'),
         ],
         faq=[
             ('Чем аромадиффузор отличается от диффузора с палочками?',
@@ -222,7 +222,7 @@ ARTICLE = {
                 'yurish esa noqulay. Model [maydonga qarab](st-kak-vybrat-aromadiffuzor) tanlanadi.',
             ]),
             ('tip', 'Qaysi aromat mos kelishini bilmayapsizmi? Telegramda xona maydoni va turini yozing. '
-                    'Model tanlaymiz va 5 tagacha namunani bepul beramiz.'),
+                    'Model tanlaymiz va 5 tagacha 1 g li namunani bepul beramiz.'),
         ],
         faq=[
             ('Aromadiffuzor tayoqchali diffuzordan nimasi bilan farq qiladi?',

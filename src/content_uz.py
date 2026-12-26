@@ -65,7 +65,7 @@ STUDIES = [dict(s, text=t, src=s['src'].replace(' и др.', ' va boshq.')) for 
 
 STEPS = [
     ('Xonangiz haqida aytib bering', 'Biznes turi, maydon va zonalar: kirish, zal, kassa, resepshn.'),
-    ('Namunalar bepul', '5 tagacha namuna beramiz: aromatlarni oʻz zalingiz yoki kabinetingizda sinab koʻring.'),
+    ('Namunalar bepul', '5 tagacha 1 g li namuna beramiz: aromatlarni oʻz zalingiz yoki kabinetingizda sinab koʻring.'),
     ('Maydonga mos diffuzor', 'Modelni tanlaymiz, olib kelib oʻrnatamiz. Katta zallar uchun ventilyatsiyaga ulaymiz.'),
     ('Sozlash va moy', 'Intensivlik va ish jadvalini sozlaymiz. Moyni kerak boʻlganda bizdan sotib olasiz.'),
 ]
@@ -86,7 +86,7 @@ FAQ = [
     ('Moy qancha turadi?',
      'AROMALUX moylari 100 g uchun 150 000 soʻmdan, narx aromat toifasiga bogʻliq. 100 m² xonaga oyiga oʻrtacha 50–100 g moy ketadi, aniq miqdor intensivlik va diffuzorning ish jadvaliga bogʻliq.'),
     ('Sotib olishdan oldin aromatni sinab koʻrsa boʻladimi?',
-     'Ha. 5 tagacha namunani bepul beramiz, soni aromat toifasiga bogʻliq. Diffuzorni oʻz obyektingizda sinab koʻrmoqchi boʻlsangiz, bizga yozing: loyihangizga mos variant topamiz.'),
+     'Ha. 5 tagacha 1 g li namunani bepul beramiz, soni aromat toifasiga bogʻliq. Diffuzorni oʻz obyektingizda sinab koʻrmoqchi boʻlsangiz, bizga yozing: loyihangizga mos variant topamiz.'),
     ('Diffuzorni kim toʻldiradi?',
      'Diffuzorni toʻldirish oson, bir-ikki daqiqa oladi. Diffuzorni yetkazib berish orqali olgan mijozlarga Telegramda video yuboramiz: qanday sozlash va qanday toʻldirish.'),
     ('Bu xavfsizmi? Allergiya boʻlmaydimi?',
@@ -173,7 +173,7 @@ T = {
     'Платите один раз: диффузор ваш, без абонентской платы': 'Bir marta toʻlaysiz: diffuzor sizniki, abonent toʻlovisiz',
     'Подберём аромат и аромадиффузор под площадь вашего кафе, отеля, офиса или магазина, привезём и установим. Диффузоры от %s сум.':
         'Kafe, mehmonxona, ofis yoki doʻkoningiz maydoniga mos aromat va aromadiffuzor tanlaymiz, olib kelib oʻrnatamiz. Diffuzorlar %s soʻmdan.',
-    'До 5 пробников бесплатно': '5 tagacha namuna bepul',
+    'До 5 пробников по 1 г бесплатно': '5 tagacha 1 g li namuna bepul',
     'Гарантия 12 месяцев': 'Kafolat 12 oy',
     'Доставка по Узбекистану': 'Oʻzbekiston boʻylab yetkazib berish',
     'Подобрать аромат': 'Aromat tanlash',
@@ -238,6 +238,14 @@ T = {
     'Подсветка и кнопки управления': 'Yoritish va boshqaruv tugmalari',
     'Без крышки: флакон с маслом внутри': 'Qopqogʻisiz: ichida moy flakoni',
     'Увеличить фото': 'Rasmni kattalashtirish',
+    'Пробники аромамасел AROMALUX': 'AROMALUX aroma moylari namunalari', 'Фото пробников': 'Namunalar rasmi',
+    'Четыре пробника по 1 г: Vanilla Noir, Dubai Chocolate, Vanilla Cake, Bakery': 'Toʻrtta 1 g li namuna: Vanilla Noir, Dubai Chocolate, Vanilla Cake, Bakery',
+    'Набор пробников по 1 г в пакете': 'Paketdagi 1 g li namunalar toʻplami',
+    'Пробники по 1 грамму': '1 grammli namunalar',
+    'Небольшие стеклянные флаконы, чтобы познакомиться с ароматом до покупки. Для заправки диффузора нужны флаконы 100 или 200 г.':
+        'Sotib olishdan oldin aromat bilan tanishish uchun kichik shisha flakonlar. Diffuzorni toʻldirish uchun 100 yoki 200 g li flakonlar kerak.',
+    'В каждом пробнике 1 г аромамасла': 'Har bir namunada 1 g aroma moy',
+    'Количество зависит от категории ароматов': 'Soni aromat toifasiga bogʻliq',
     'Фото аромамасла': 'Aroma moy rasmi',
     'Фирменные флаконы 100 и 200 г': 'Brendli flakonlar: 100 va 200 g',
     'Масла AROMALUX продаём в фирменной упаковке: флаконы 100 г и 200 г. Цена от %s сум за 100 г, зависит от категории аромата.':
@@ -275,8 +283,8 @@ T = {
     # aromas
     'Аромамасла AROMALUX': 'AROMALUX aromamoylari',
     '6 семейств ароматов': '6 aromat oilasi',
-    'Что вызывает каждое семейство и где его применяют. Дадим до 5 пробников бесплатно, количество зависит от категории ароматов.':
-        'Har bir oila qanday his uygʻotadi va qayerda ishlatiladi. 5 tagacha namunani bepul beramiz, soni aromat toifasiga bogʻliq.',
+    'Что вызывает каждое семейство и где его применяют. Дадим до 5 пробников по 1 г бесплатно, количество зависит от категории ароматов.':
+        'Har bir oila qanday his uygʻotadi va qayerda ishlatiladi. 5 tagacha 1 g li namunani bepul beramiz, soni aromat toifasiga bogʻliq.',
     'Эффект': 'Taʼsiri',
     'Где': 'Qayerda',
     # industries
@@ -303,8 +311,8 @@ T = {
     'Яндекс Карты': 'Yandex Xaritalar',
     'Телефон': 'Telefon',
     'Попробуйте аромат у себя бесплатно': 'Aromatni oʻzingizda bepul sinab koʻring',
-    'Напишите, какой у вас бизнес и площадь. Дадим до 5 пробников и подберём диффузор.':
-        'Biznesingiz va maydoningizni yozing. 5 tagacha namuna beramiz va diffuzor tanlaymiz.',
+    'Напишите, какой у вас бизнес и площадь. Дадим до 5 пробников по 1 г и подберём диффузор.':
+        'Biznesingiz va maydoningizni yozing. 5 tagacha 1 g li namuna beramiz va diffuzor tanlaymiz.',
     'Подобрать онлайн': 'Onlayn tanlash',
     # quiz (site.js)
     'Площадь: ': 'Maydon: ',
@@ -346,8 +354,8 @@ T = {
     'Чего избегать': 'Nimadan qochish kerak',
     'Частые ошибки': 'Koʻp uchraydigan xatolar',
     'Подберём аромат под ваш бизнес': 'Biznesingizga mos aromat tanlaymiz',
-    'Дадим до 5 пробников бесплатно. Для больших объектов сначала осмотрим помещение.':
-        '5 tagacha namunani bepul beramiz. Katta obyektlarda avval xonani koʻrib chiqamiz.',
+    'Дадим до 5 пробников по 1 г бесплатно. Для больших объектов сначала осмотрим помещение.':
+        '5 tagacha 1 g li namunani bepul beramiz. Katta obyektlarda avval xonani koʻrib chiqamiz.',
     'Источники': 'Manbalar',
     'Исследования': 'Tadqiqotlar',
     'Все цифры на этой странице взяты из рецензируемых научных журналов. Результат в конкретном бизнесе зависит от формата, аромата, площади и интенсивности: это ориентир, а не гарантия.':
@@ -385,11 +393,11 @@ T.update({
     'Ноты': 'Notalar',
     'Хочу пробник': 'Namuna olmoqchiman',
     'Не знаете, какой выбрать?': 'Qaysi birini tanlashni bilmayapsizmi?',
-    'Расскажите о помещении, подберём 3–5 ароматов и дадим пробники бесплатно.': 'Xonangiz haqida aytib bering, 3–5 ta aromat tanlab, namunalarni bepul beramiz.',
+    'Расскажите о помещении, подберём 3–5 ароматов и дадим пробники по 1 г бесплатно.': 'Xonangiz haqida aytib bering, 3–5 ta aromat tanlab, 1 g li namunalarni bepul beramiz.',
     'Узнать цену': 'Narxni bilish',
     'Здравствуйте! Хочу узнать цену. Мой бизнес и площадь: ': 'Assalomu alaykum! Narxni bilmoqchiman. Biznesim va maydon: ',
-    'Масла для автоматических диффузоров, без воды и спирта. От %s сум за 100 г, на 100 м² уходит примерно 50–100 г в месяц. Дадим до 5 пробников бесплатно.':
-        'Avtomatik diffuzorlar uchun moylar, suv va spirtsiz. 100 g uchun %s soʻmdan, 100 m² ga oyiga taxminan 50–100 g ketadi. 5 tagacha namunani bepul beramiz.',
+    'Масла для автоматических диффузоров, без воды и спирта. От %s сум за 100 г, на 100 м² уходит примерно 50–100 г в месяц. Дадим до 5 пробников по 1 г бесплатно.':
+        'Avtomatik diffuzorlar uchun moylar, suv va spirtsiz. 100 g uchun %s soʻmdan, 100 m² ga oyiga taxminan 50–100 g ketadi. 5 tagacha 1 g li namunani bepul beramiz.',
     'Здравствуйте! Хочу пробник аромата %s. Мой бизнес и площадь: ': 'Assalomu alaykum! %s aromati namunasini olmoqchiman. Biznesim va maydoni: ',
     'Каталог ароматов AROMALUX: аромамасла для диффузоров | AROMALUX': 'AROMALUX aromatlar katalogi: diffuzorlar uchun aromamoylar | AROMALUX',
     '19 ароматов AROMALUX для бизнеса и дома: свежие и цветочные, древесные и восточные, сладкие и десертные. Ноты, где подходят, пробники бесплатно.':
