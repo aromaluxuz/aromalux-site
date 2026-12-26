@@ -1,0 +1,27 @@
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+AddType image/webp .webp
+AddType font/woff2 .woff2
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 week"
+ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+RewriteEngine On
+RewriteCond %{QUERY_STRING} ^(shop(/|_id)|ctg/|f/|etc/|p=[0-9]+$)
+RewriteRule ^$ - [G,L]
+RewriteCond %{HTTP:X-Forwarded-Proto} =http
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+RewriteRule ^uz/iforlar/?$ https://aromalux.uz/uz/aromaty/ [L,R=301]
+RewriteRule ^uz/qahvaxona-va-restoranlar/?$ https://aromalux.uz/uz/biznes/kafe/ [L,R=301]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.+[^/])$ https://aromalux.uz/$1/ [L,R=301]
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
