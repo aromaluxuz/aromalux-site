@@ -17,7 +17,28 @@
     <ul class="ticks">{% for f in oil.facts %}<li>{{ f }}</li>{% endfor %}</ul>
     <div class="oil-cta">
       <a class="btn btn-ghost btn-sm" href="https://t.me/{{ c.tg }}?text={{ oil.tg }}">{{ _('Узнать цену') }}</a>
-      <a class="more" href="https://t.me/{{ c.tg }}?text={{ tg_samples }}">{{ _('Хочу пробник') }} →</a>
+    </div>
+  </div>
+</div>
+{#- Free samples, 1 g each, with photos (owner 26.12.2026). -#}
+<div class="card oil-pack" id="probniki" data-lb-close="{{ _('Закрыть') }}" data-lb-prev="{{ _('Предыдущее фото') }}" data-lb-next="{{ _('Следующее фото') }}">
+  <div class="ph gal" data-name="{{ _('Пробники аромамасел AROMALUX') }}" data-lb-title="{{ _('Фото пробников') }}">
+    <div class="gal-track">
+      {%- for cap in samples %}
+      <button type="button" class="gal-slide" data-full="{{ asset('img/gal/probnik-' ~ loop.index ~ '-l.webp') }}" data-cap="{{ _(cap) }}" aria-label="{{ _('Увеличить фото') }}: {{ _(cap) }}"><img src="{{ asset('img/gal/probnik-' ~ loop.index ~ '.webp') }}" width="720" height="720" alt="{{ _(cap) }}" loading="lazy"></button>
+      {%- endfor %}
+    </div>
+    <button type="button" class="gal-nav gal-prev" aria-label="{{ _('Предыдущее фото') }}">&#8249;</button>
+    <button type="button" class="gal-nav gal-next" aria-label="{{ _('Следующее фото') }}">&#8250;</button>
+    <span class="gal-count" aria-hidden="true">1/{{ samples|length }}</span>
+    <div class="gal-dots" aria-hidden="true">{% for g in samples %}<i{% if loop.first %} class="on"{% endif %}></i>{% endfor %}</div>
+  </div>
+  <div class="bd">
+    <h3>{{ _('Пробники по 1 грамму') }}</h3>
+    <p>{{ _('Небольшие стеклянные флаконы, чтобы познакомиться с ароматом до покупки. Для заправки диффузора нужны флаконы 100 или 200 г.') }}</p>
+    <ul class="ticks"><li>{{ _('В каждом пробнике 1 г аромамасла') }}</li><li>{{ _('До 5 пробников по 1 г бесплатно') }}</li><li>{{ _('Количество зависит от категории ароматов') }}</li></ul>
+    <div class="oil-cta">
+      <a class="btn btn-ghost btn-sm" href="https://t.me/{{ c.tg }}?text={{ tg_samples }}">{{ _('Хочу пробник') }}</a>
     </div>
   </div>
 </div>

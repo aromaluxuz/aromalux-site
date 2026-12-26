@@ -8,7 +8,7 @@ TEXT = {
         how=[('Начните с помещения', 'В офисе и холле лучше звучат спокойные свежие ароматы, в бутике и лаунже древесные и восточные, '
               'в кафе и дома сладкие. У каждого аромата в каталоге написано, где он подходит.'),
              ('Посчитайте расход', 'На 100 м² в среднем уходит 50–100 г масла в месяц. Точнее зависит от силы аромата и часов работы диффузора.'),
-             ('Попробуйте до покупки', 'Дадим до 5 пробников бесплатно. Послушайте их у себя в помещении: там аромат раскрывается иначе, чем из флакона.')],
+             ('Попробуйте до покупки', 'Дадим до 5 пробников по 1 г бесплатно. Послушайте их у себя в помещении: там аромат раскрывается иначе, чем из флакона.')],
         last_h='На сколько хватит флакона',
         last_p='Средний расчёт при расходе 50–100 г в месяц на 100 м².',
         last_head=['Площадь', 'Уходит в месяц', 'Флакон 100 г', 'Флакон 200 г'],
@@ -33,7 +33,7 @@ TEXT = {
         how=[('Xonadan boshlang', 'Ofis va xollga sokin, yangi aromatlar mos keladi, butik va launjga yogʻochli va sharqona, '
               'kafe va uyga shirin aromatlar. Katalogda har bir aromat qayerga mos ekani yozilgan.'),
              ('Sarfni hisoblang', '100 m² ga oyiga oʻrtacha 50–100 g moy ketadi. Aniq miqdor aromat kuchiga va diffuzor ishlaydigan soatlarga bogʻliq.'),
-             ('Sotib olishdan oldin sinab koʻring', '5 tagacha namunani bepul beramiz. Ularni oʻz xonangizda sinang: u yerda aromat flakondagidan boshqacha ochiladi.')],
+             ('Sotib olishdan oldin sinab koʻring', '5 tagacha 1 g li namunani bepul beramiz. Ularni oʻz xonangizda sinang: u yerda aromat flakondagidan boshqacha ochiladi.')],
         last_h='Flakon qancha vaqtga yetadi',
         last_p='100 m² ga oyiga 50–100 g sarf boʻyicha oʻrtacha hisob.',
         last_head=['Maydon', 'Oyiga ketadi', '100 g flakon', '200 g flakon'],
