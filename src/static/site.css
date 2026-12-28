@@ -544,3 +544,13 @@ body.lb-open{overflow:hidden}
   .hdr .lang-sw{padding:6px 9px;letter-spacing:.02em;flex:none}
   .hdr .burger{margin-left:0;flex:none}
 }
+
+/* Dealer invitation pinned above the menu on every page (owner 28.12.2026) */
+.dl-bar{display:flex;align-items:center;justify-content:center;gap:12px;min-height:36px;padding:6px var(--gut);background:var(--gold);color:var(--night);font-size:14px;line-height:1.25;text-decoration:none;text-align:center}
+.dl-bar b{font-weight:400;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.dl-bar:focus-visible{outline:2px solid var(--night)!important;outline-offset:-4px}
+@media (hover:hover) and (pointer:fine){.dl-bar:hover{background:var(--gold-soft)}}
+html:has(.has-bar){scroll-padding-top:120px}
+.has-bar ~ main .qres{top:132px}
+@media (max-width:760px){.dl-bar{font-size:12.5px;gap:8px}.dl-bar .w{display:none}}
+@media (max-width:430px){.dl-bar b{font-size:0}.dl-bar b::after{content:"→";font-size:14px}}

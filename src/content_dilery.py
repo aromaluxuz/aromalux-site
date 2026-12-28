@@ -2,7 +2,7 @@
 
 Facts only from the owner's dealer proposal (kp/AROMALUX-KP-dilery-Karakalpakstan) and the dealer agreement.
 Owner's rule (22.12.2026): never mention dealer prices, a price list or the offer being sent on request; terms are
-discussed only after a phone interview, once the candidate fits the brand. To stop inviting dealers set ACTIVE = False: the announcement and the page disappear.
+discussed only after a phone interview, once the candidate fits the brand. To stop inviting dealers set ACTIVE = False: the bar in the header, the announcement and the page disappear.
 """
 
 ACTIVE = True
@@ -16,6 +16,7 @@ TEXT = {
         band_h='Приглашаем к сотрудничеству дилеров из Хорезма и Каракалпакстана',
         band_p='Станьте представителем бренда AROMALUX в своём регионе.',
         band_cta='О сотрудничестве',
+        bar=('Приглашаем', 'к сотрудничеству', 'дилеров: Хорезм, Каракалпакстан'), bar_cta='Подробнее',
         h1='Приглашаем к сотрудничеству дилеров из Хорезма и Каракалпакстана',
         lead='Представляйте бренд AROMALUX в Ургенче, Хиве, Нукусе и других городах региона. Оставьте заявку, мы созвонимся '
              'и познакомимся. Если подходим друг другу, обсудим условия работы.',
@@ -53,6 +54,7 @@ TEXT = {
         band_h='Xorazm va Qoraqalpogʻistondan dilerlarni hamkorlikka taklif qilamiz',
         band_p='Oʻz hududingizda AROMALUX brendi vakili boʻling.',
         band_cta='Hamkorlik haqida',
+        bar=('Dilerlarni', 'hamkorlikka', 'taklif qilamiz: Xorazm, Qoraqalpogʻiston'), bar_cta='Batafsil',
         h1='Xorazm va Qoraqalpogʻistondan dilerlarni hamkorlikka taklif qilamiz',
         lead='Urganch, Xiva, Nukus va hududning boshqa shaharlarida AROMALUX brendi vakili boʻling. Ariza qoldiring, telefonda '
              'gaplashib, tanishib olamiz. Bir-birimizga mos kelsak, ish shartlarini muhokama qilamiz.',

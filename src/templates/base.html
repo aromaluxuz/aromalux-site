@@ -55,7 +55,11 @@
 {%- if not prod %}
 <div class="draft">{{ _('Черновик сайта для согласования. Не опубликован на aromalux.uz.') }}</div>
 {%- endif %}
-<header class="hdr">
+{%- set dl_bar = dealers and current != url('dilery') %}
+<header class="hdr{% if dl_bar %} has-bar{% endif %}">
+  {%- if dl_bar %}
+  <a class="dl-bar" href="{{ url('dilery') }}"><span>{{ dealers.bar[0] }} <span class="w">{{ dealers.bar[1] }} </span>{{ dealers.bar[2] }}</span> <b>{{ dealers.bar_cta }}&nbsp;→</b></a>
+  {%- endif %}
   <div class="wrap">
     <a class="logo" href="{{ url('home') }}" aria-label="{{ _('AROMALUX, на главную') }}"><img class="drop" src="{{ asset('img/logo-drop.png') }}" width="22" height="36" alt=""><img src="{{ asset('img/logo-wordmark.png') }}" width="153" height="26" alt="AROMALUX"></a>
     <nav class="nav" id="nav" aria-label="{{ _('Меню') }}">
