@@ -20,7 +20,7 @@ KEEP = [
     'Learning', 'Center', 'Holding', 'Telegram', 'Instagram', 'Yandex', 'Google', 'BIBINOR', 'Enrico Marinelli',
     'Berra Mode', 'Hotel Marwa', 'Resort House', 'Mix Burger', 'Master IELTS', 'RIKS Education', 'Skillline',
     'Faktura.uz', 'Asakabank', 'Taksim', 'Safia', 'GUDWUD', 'BARTONI', 'NRG BI', 'TIFT University', 'MORO', 'EVOS',
-    'ZEEKR', 'MAFF', 'AROMALUX', 'MULTI SPRAY PRODUCTION',
+    'ZEEKR', 'MAFF', 'AROMALUX', 'MULTI SPRAY PRODUCTION', 'Ratneshwar',
     'Ko&#39;hna Chig&#39;atoy', 'Ko&#x27;hna Chig&#x27;atoy',
 ]
 _KEEP_RE = re.compile('|'.join(r'(?<![\w])' + re.escape(k) + r'(?![\w])' for k in sorted(KEEP, key=len, reverse=True)))
