@@ -1,8 +1,18 @@
 // AROMALUX site: mobile menu, floating Telegram button and the aroma quiz. No external libraries.
 // Ad tracking: a click on a Telegram, Instagram or phone link counts as a contact.
 // Sends Meta "Contact", GA4 "contact_click" and a Clarity tag, each only if that tag is on the page.
-// The event_id lets a later server-side (Conversions API) copy of the same event be deduplicated.
+// The same "Contact" also goes to the AromaLux bot, which sends it to Meta through the Conversions API
+// with the same event_id, so Meta counts it once. Only the click, page URL and Meta's own cookies are sent.
 (function () {
+  var CAPI_URL = 'https://aromalux-lidlar.aromalux-bot.workers.dev/site/event';
+  function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+  function serverCopy(name, id, ch, place) {
+    if (!navigator.sendBeacon) return;
+    try {
+      navigator.sendBeacon(CAPI_URL, new Blob([JSON.stringify({ event_name: name, event_id: id, url: location.href.split('#')[0],
+        channel: ch, place: place, fbp: cookie('_fbp'), fbc: cookie('_fbc') })], { type: 'text/plain' }));
+    } catch (err) {}
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
@@ -13,7 +23,10 @@
     if (!ch) return;
     var id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     var place = (a.className || 'link') + ' @ ' + location.pathname;
-    if (window.fbq) window.fbq('track', 'Contact', { content_name: ch, content_category: place }, { eventID: id });
+    if (window.fbq) {
+      window.fbq('track', 'Contact', { content_name: ch, content_category: place }, { eventID: id });
+      serverCopy('Contact', id, ch, place);
+    }
     if (window.gtag) window.gtag('event', 'contact_click', { channel: ch, link_url: h.split('?')[0], placement: place });
     if (window.clarity) window.clarity('set', 'contact', ch);
   }, true);
