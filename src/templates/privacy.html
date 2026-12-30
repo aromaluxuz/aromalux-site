@@ -1,0 +1,24 @@
+{#- Privacy policy, p = content_privacy.TEXT[lang]. Linked from the footer and from Meta lead forms. -#}
+{% extends "base.html" %}
+{% block main %}
+<section class="bhero night">
+  <div class="wrap">
+    {% include '_crumbs.html' %}
+    <div class="eyebrow">{{ p.eyebrow }}</div>
+    <h1>{{ p.h1 }}</h1>
+    <p class="lead">{{ p.lead }}</p>
+    <p class="art-meta"><time datetime="{{ updated }}">{{ p.updated_h }}</time></p>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap art">
+    {%- for h, paras in p.sections %}
+    <h2>{{ h }}</h2>
+    {%- for x in paras %}
+    <p>{{ x }}</p>
+    {%- endfor %}
+    {%- endfor %}
+  </div>
+</section>
+{% endblock %}

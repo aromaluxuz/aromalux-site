@@ -27,6 +27,7 @@ import content_biznes_uz as BU  # noqa: E402
 import content_aromas as A  # noqa: E402
 import content_samarkand as S  # noqa: E402
 import content_dilery as DL  # noqa: E402
+import content_privacy as PV  # noqa: E402
 import content_cases as V  # noqa: E402
 import content_pages as P  # noqa: E402
 import content_masla as OILS  # noqa: E402
@@ -64,6 +65,8 @@ for _slug in P.IND_ORDER:
 if DL.ACTIVE:
     PAGES[('ru', 'dilery')] = ('/dileram/', 'dileram.html')
     PAGES[('uz', 'dilery')] = ('/uz/dileram/', 'uz-dileram.html')
+PAGES[('ru', 'privacy')] = ('/politika-konfidencialnosti/', 'politika-konfidencialnosti.html')
+PAGES[('uz', 'privacy')] = ('/uz/maxfiylik-siyosati/', 'uz-maxfiylik-siyosati.html')
 PINNED = next((a for a in ARTICLES if a.get('pin')), None)   # shown on the home, diffusers and articles pages
 PAGES[('ru', 'stati')] = ('/stati/', 'stati.html')
 PAGES[('uz', 'stati')] = ('/uz/stati/', 'uz-stati.html')
@@ -71,7 +74,7 @@ for _a in ARTICLES:
     PAGES[('ru', 'st-' + _a['slug'])] = ('/stati/%s/' % _a['slug'], 'stati-%s.html' % _a['slug'])
     PAGES[('uz', 'st-' + _a['slug'])] = ('/uz/stati/%s/' % _a['slug'], 'uz-stati-%s.html' % _a['slug'])
 PAGE_IDS = (('home', 'biznes', 'diffuzory', 'aromaty', 'arenda', 'dom') + tuple('ind-' + x for x in P.IND_ORDER) + ('samarkand',)
-            + (('dilery',) if DL.ACTIVE else ())
+            + (('dilery',) if DL.ACTIVE else ()) + ('privacy',)
             + (('stati',) + tuple('st-' + a['slug'] for a in ARTICLES) if ARTICLES else ()))
 LASTMOD = {'st-' + a['slug']: a['updated'] for a in ARTICLES}
 MODEL_IDS = {m['name']: m['id'] for m in C.MODELS}
@@ -170,7 +173,7 @@ def render_lang(env, lang, prod, css, js, fonts_css=''):
         ver=datetime.date.today().strftime('%Y%m%d'), font_preload='bx6ANxqUneKx06UkIXISn3F4Cl2I.woff2',
         price_from=C.PRICE_FROM, oil_from=C.OIL_FROM, switch_label=switch_label, proj_more=Bk.PROJECT['more'],
         has_stati=bool(ARTICLES), pinned=dict(h1=PINNED[lang]['h1'], lead=PINNED[lang]['lead'], url=url('st-' + PINNED['slug']),
-                                              icons=[Markup(ART_ICONS[k]) for k in ('diffuser', 'reeds', 'spray')]) if PINNED else None, dealers=DL.TEXT[lang] if DL.ACTIVE else None,
+                                              icons=[Markup(ART_ICONS[k]) for k in ('diffuser', 'reeds', 'spray')]) if PINNED else None, dealers=DL.TEXT[lang] if DL.ACTIVE else None, privacy_label=PV.TEXT[lang]['crumb'],
         tg_kp=q(_('Здравствуйте! Мы юрлицо, хотим получить коммерческое предложение. Компания, объект и площадь: ')),
         tg_hello=q(_('Здравствуйте! Хочу подобрать аромат для бизнеса.')),
         tg_samples=q(_('Здравствуйте! Хочу получить пробники ароматов. Мой бизнес и площадь: ')),
@@ -365,6 +368,10 @@ def render_new(env, lang, K, Bk, _, url, common, packages, models, cases, case_l
         cr = crumbs_for((dl['crumb'], url('dilery')))
         out['dilery'] = render('dilery.html', 'dilery', dl['title'], dl['desc'], cr, [faq_ld(dl['faq'], lang, page_url('dilery'))],
                                p=dl, see_also=see('aromaty', 'dom', 'biznes'))
+    # privacy policy (for Meta lead forms)
+    pv = PV.TEXT[lang]
+    cr = crumbs_for((pv['crumb'], url('privacy')))
+    out['privacy'] = render('privacy.html', 'privacy', pv['title'], pv['desc'], cr, [], p=pv, updated=PV.UPDATED)
     # home and car
     h = dict(P.DOM[lang]); h['tg_q'] = q(h['tg']); h['tg_car_q'] = q(h['tg_car']); h['tg_gift_q'] = q(h['tg_gift'])
     cr = crumbs_for((h['crumb'], url('dom')))
